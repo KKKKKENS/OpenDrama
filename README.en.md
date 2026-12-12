@@ -8,6 +8,9 @@ Most short-drama skills stop at screenplay, storyboard and prompts. What is left
 segment, babysit the GPU, cut dozens of AI clips into an episode, strip the music the model made up, check subtitles,
 and watch once more for faces that changed. OpenDrama turns that half into a pipeline that runs by itself:
 
+![OpenDrama pipeline](docs/assets/pipeline.en.svg)
+
+
 ```
 screenplay ─► segments + video prompts ─► machine checks ─► ComfyUI render ─► agent edit ─► export ─► final gate ─► final/
               (prep agent)                (fail = no GPU)    (missing only)    (skill-driven)          (pass / minor / hold)

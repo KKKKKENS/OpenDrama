@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a94a6"/></marker></defs>
+<rect width="1280" height="300" rx="16" fill="#f7f8fa"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#1f2937">OpenDrama pipeline</text>
+<text x="40" y="84" font-size="14" fill="#6b7280">upstream: shuohao-skills storyboard / H3 pack (optional)</text><rect x="870" y="36" width="12" height="12" rx="3" fill="#3b6fd6"/><text x="888" y="47" font-size="13" fill="#374151">prep lane</text><rect x="1000" y="36" width="12" height="12" rx="3" fill="#d9822b"/><text x="1018" y="47" font-size="13" fill="#374151">render lane</text><rect x="1130" y="36" width="12" height="12" rx="3" fill="#2f9e6b"/><text x="1148" y="47" font-size="13" fill="#374151">edit lane</text><rect x="27" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#3b6fd6" stroke-width="2"/>
+<rect x="27" y="120" width="134" height="6" rx="3" fill="#3b6fd6"/>
+<text x="94" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Screenplay</text>
+<text x="94" y="178" font-size="12" text-anchor="middle" fill="#6b7280">script.md</text><line x1="163" y1="157" x2="181" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="183" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#3b6fd6" stroke-width="2"/>
+<rect x="183" y="120" width="134" height="6" rx="3" fill="#3b6fd6"/>
+<text x="250" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Prompts</text>
+<text x="250" y="178" font-size="12" text-anchor="middle" fill="#6b7280">prep agent</text><line x1="319" y1="157" x2="337" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="339" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#3b6fd6" stroke-width="2"/>
+<rect x="339" y="120" width="134" height="6" rx="3" fill="#3b6fd6"/>
+<text x="406" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Machine checks</text>
+<text x="406" y="178" font-size="12" text-anchor="middle" fill="#6b7280">fail = no GPU</text><line x1="475" y1="157" x2="493" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="495" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#d9822b" stroke-width="2"/>
+<rect x="495" y="120" width="134" height="6" rx="3" fill="#d9822b"/>
+<text x="562" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">ComfyUI render</text>
+<text x="562" y="178" font-size="12" text-anchor="middle" fill="#6b7280">missing only</text><line x1="631" y1="157" x2="649" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="651" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#2f9e6b" stroke-width="2"/>
+<rect x="651" y="120" width="134" height="6" rx="3" fill="#2f9e6b"/>
+<text x="718" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Agent edit</text>
+<text x="718" y="178" font-size="12" text-anchor="middle" fill="#6b7280">drama-edit skill</text><line x1="787" y1="157" x2="805" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="807" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#2f9e6b" stroke-width="2"/>
+<rect x="807" y="120" width="134" height="6" rx="3" fill="#2f9e6b"/>
+<text x="874" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Export</text>
+<text x="874" y="178" font-size="12" text-anchor="middle" fill="#6b7280">subs · -14 LUFS</text><line x1="943" y1="157" x2="961" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="963" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#2f9e6b" stroke-width="2"/>
+<rect x="963" y="120" width="134" height="6" rx="3" fill="#2f9e6b"/>
+<text x="1030" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">Final gate</text>
+<text x="1030" y="178" font-size="12" text-anchor="middle" fill="#6b7280">drama-final-gate</text><line x1="1099" y1="157" x2="1117" y2="157" stroke="#8a94a6" stroke-width="2" marker-end="url(#a)"/><rect x="1119" y="120" width="134" height="74" rx="10" fill="#fff" stroke="#111827" stroke-width="2"/>
+<rect x="1119" y="120" width="134" height="6" rx="3" fill="#111827"/>
+<text x="1186" y="156" font-size="15" font-weight="600" text-anchor="middle" fill="#111827">final/</text>
+<text x="1186" y="178" font-size="12" text-anchor="middle" fill="#6b7280">publishable</text><path d="M1030,196 V250 H562 V200" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="796" y="274" font-size="13" text-anchor="middle" fill="#c2410c">hold → fix plan → re-render only what editing cannot save → re-edit → re-review</text></svg>
