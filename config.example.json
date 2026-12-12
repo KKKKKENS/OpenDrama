@@ -1,0 +1,43 @@
+{
+  "title": "雨夜便利店",
+  "lang": "zh",
+  "root": ".",
+
+  "agents": {
+    "claude": { "cmd": "claude", "args": ["-p", "--model", "opus", "--dangerously-skip-permissions"], "prompt": "stdin", "addDir": "--add-dir", "seesVideo": false },
+    "claude-sonnet": { "cmd": "claude", "args": ["-p", "--model", "sonnet", "--dangerously-skip-permissions"], "prompt": "stdin", "addDir": "--add-dir", "seesVideo": false },
+    "codex": { "cmd": "codex", "args": ["exec", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox", "-"], "prompt": "stdin", "seesVideo": false },
+    "gemini": { "cmd": "gemini", "args": ["--yolo"], "prompt": "stdin", "seesVideo": true }
+  },
+  "roles": {
+    "prep": ["claude", "codex"],
+    "edit": ["claude", "codex"],
+    "gate": ["gemini", "claude-sonnet"]
+  },
+
+  "episodes": { "minSegments": 1, "maxSegments": 24, "minSeconds": 4, "maxSeconds": 8, "maxRefs": 5, "maxFacesPerSegment": 2, "englishPrompt": true },
+
+  "render": {
+    "backend": "comfyui",
+    "url": "http://127.0.0.1:8188",
+    "workflow": "./workflow-api.json",
+    "nodes": {
+      "prompt": ["253", "prompt"],
+      "seconds": ["55", "value"],
+      "output": "181",
+      "prefix": ["181", "filename_prefix"],
+      "firstImage": ["18", "image"],
+      "extraImages": { "node": "199", "input": "ref_images.ref_image_{i}" },
+      "remove": [],
+      "removeInputs": [],
+      "set": []
+    },
+    "maxRounds": 4,
+    "startCmd": null
+  },
+
+  "edit": { "backend": "ffmpeg", "openfilm": "openfilm", "fps": 60, "loudness": -14, "reference": null, "style": "" },
+  "gate": { "python": "python", "asr": true, "asrModel": "large-v3-turbo", "asrLanguage": "zh", "nextTitle": "敬请期待" },
+  "fix": { "enabled": true, "maxRerender": 5 },
+  "quota": { "waitMinutes": 30, "maxWaitHours": 48 }
+}

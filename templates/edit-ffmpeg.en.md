@@ -1,0 +1,1 @@
+   Edit with ffmpeg: write a re-runnable edit script in this folder (edit.sh, edit.ps1 or edit.py), burn subtitles in from .ass or .srt, and write a 1920×1080 `{out}`. Normalise loudness to {loudness} LUFS with loudnorm.

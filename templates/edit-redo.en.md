@@ -1,0 +1,1 @@
+This is a fix round. This folder holds the previous cut; some clips were replaced by re-rendered ones. Read the gate notes `{failed}` and the fix plan `{plan}` first, change only what the plan names (new in/out points for replaced clips, move subtitles and effects with them), and leave everything else alone.

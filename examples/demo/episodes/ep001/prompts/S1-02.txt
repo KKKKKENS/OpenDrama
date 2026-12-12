@@ -1,0 +1,11 @@
+subject_definitions:
+<Subject 1> is Zhou Xu, a 30-year-old office worker soaked by rain, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is Lin Xia, the night-shift clerk, defined by <Picture 3> (full body).
+<Subject 3> is the convenience store, defined by <Picture 4> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Medium two-shot across the counter in <Subject 3>. <Subject 1> stands screen-left, dripping, tie loosened, and slaps a crumpled lottery ticket flat on the counter, his eyes on <Subject 2>. <Subject 2> stands screen-right behind the register, still holding the tongs, looking at the ticket, then at him.
+<Subject 1> says: <d>帮我查一下，这张中没中。</d>
+
+overall_soundscape:
+Rain outside, water dripping on the floor, a slap on the counter. One male voice. No music.

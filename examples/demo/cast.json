@@ -1,0 +1,5 @@
+{
+  "L": { "name": "林夏", "dir": "linxia", "who": "night-shift clerk, 24, short black hair, green store vest" },
+  "Z": { "name": "周叙", "dir": "zhouxu", "who": "soaked office worker, 30, grey suit, loosened tie" },
+  "S": { "name": "便利店", "dir": "place-store", "kind": "place", "who": "small 24-hour convenience store at night, rain on the glass" }
+}

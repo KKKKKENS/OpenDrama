@@ -1,0 +1,20 @@
+OpenDrama
+Copyright 2026 OpenDrama contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+OpenDrama contains no third-party code, models, workflows or media. It is designed to work with,
+and gratefully acknowledges, the following separate projects. Each keeps its own licence and must be
+obtained from its authors:
+
+- shuohao-skills by @eternityspring (https://github.com/eternityspring/shuohao-skills), Apache-2.0:
+  novel-outline, novel-characters, novel-art, novel-script, novel-staging, novel-storyboard and
+  character-refs, the pre-production half of an AI short drama. OpenDrama starts where they stop and can
+  import novel-storyboard's export pack. Not bundled.
+- ComfyUI (https://github.com/comfyanonymous/ComfyUI), GPL-3.0, called over its HTTP API. Video models,
+  workflows and custom nodes you use with it keep their own licences.
+- faster-whisper (https://github.com/SYSTRAN/faster-whisper), MIT, used by pipeline/asr.py if installed.
+- FFmpeg (https://ffmpeg.org), LGPL/GPL, called as a command.
+- OpenFilm Studio (https://openfilm.dev), a separate product with its own terms; optional edit backend
+  driven through its command line.
+- Claude Code, Codex CLI, Gemini CLI and other agents are called as commands under their own terms.

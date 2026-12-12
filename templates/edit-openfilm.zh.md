@@ -1,0 +1,1 @@
+   剪辑用 OpenFilm：本文件夹就是这一集的 OpenFilm 工程。先运行 `{openfilm}`，按它说的读完 `{openfilm} skill film` 和 `{openfilm} skill media`。`{openfilm} look` 说不是工程，就运行 `{openfilm} open .`。检查用 `{openfilm} look --loudness={loudness}`。**不要 {openfilm} render**，导出由流水线来做。

@@ -1,0 +1,10 @@
+{
+  "ep": 1,
+  "next": "她的名字在彩票背面",
+  "segments": [
+    { "id": "S1-01", "seconds": 5, "chars": ["L", "S"], "desc": "Rain at 2 a.m.; Lin Xia restocks the oden pot alone; the door chime rings.", "prompt": "prompts/S1-01.txt" },
+    { "id": "S1-02", "seconds": 6, "chars": ["Z", "L", "S"], "faces": ["Z"], "desc": "Zhou Xu, soaked, slaps a crumpled lottery ticket on the counter and asks.", "prompt": "prompts/S1-02.txt" },
+    { "id": "S1-03", "seconds": 6, "chars": ["L", "Z", "S"], "faces": ["L"], "desc": "The scanner dings; Lin Xia freezes, looks up, tells him to sit down.", "prompt": "prompts/S1-03.txt" },
+    { "id": "S1-04", "seconds": 5, "chars": ["Z", "S"], "desc": "Zhou Xu does not sit; he smiles: he came for her.", "prompt": "prompts/S1-04.txt" }
+  ]
+}

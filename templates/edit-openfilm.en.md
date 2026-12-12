@@ -1,0 +1,1 @@
+   Edit in OpenFilm: this folder is the episode's OpenFilm project. Run `{openfilm}` first and read `{openfilm} skill film` and `{openfilm} skill media` as it says. If `{openfilm} look` says this is not a project, run `{openfilm} open .`. Check with `{openfilm} look --loudness={loudness}`. **Do not run {openfilm} render**; the pipeline exports.

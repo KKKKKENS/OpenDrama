@@ -1,0 +1,10 @@
+subject_definitions:
+<Subject 1> is Zhou Xu, the soaked office worker, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is the convenience store, defined by <Picture 3> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Medium close-up on <Subject 1> at the counter of <Subject 2>, screen-left, rain light sliding over his wet face. He does not sit. A slow smile, his eyes fixed on the clerk off-screen right, half a beat before he speaks.
+<Subject 1> says: <d>我知道中了。我是来找你的。</d>
+
+overall_soundscape:
+Rain, a drip from his sleeve. One male voice, calm. No music.

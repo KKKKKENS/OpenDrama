@@ -1,0 +1,12 @@
+subject_definitions:
+<Subject 1> is Lin Xia, the night-shift clerk, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is Zhou Xu, the soaked office worker, defined by <Picture 3> (full body).
+<Subject 3> is the convenience store, defined by <Picture 4> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Close-up on <Subject 1> behind the register in <Subject 3> as she scans the ticket; the scanner beeps once. She freezes, eyes still on the screen.
+[Shot 2] At 00:02.500 Over-the-shoulder from behind <Subject 2> screen-left: <Subject 1> slowly lifts her eyes to him, careful, almost gentle.
+<Subject 1> says: <d>……先生，您最好先坐下。</d>
+
+overall_soundscape:
+A single scanner beep, rain, fridge hum. One female voice, quiet. No music.
