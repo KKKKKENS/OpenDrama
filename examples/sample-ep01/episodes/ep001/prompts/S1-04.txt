@@ -1,0 +1,11 @@
+subject_definitions:
+<Subject 1> is Shen Mo, a 28-year-old enigmatic pawnshop keeper with thin gold wire-rimmed glasses and dark mandarin-collar coat, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is Su Qing, the 25-year-old investigator in a dark trench coat, defined by <Picture 3> (full body).
+<Subject 3> is the antique clockwork pawnshop, defined by <Picture 4> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Slow cinematic push-in over the shoulder of <Subject 2> screen-left onto <Subject 1> standing screen-right behind the counter of <Subject 3>. Warm amber lamp light sculptures the side of <Subject 1> while the antique brass pocket watch he raises gently between them casts a delicate cool cyan shimmer across his gold wire-rimmed glasses. His expression stays quiet, unreadable, and intensely focused as the ticking suddenly slows to a single sharp click.
+<Subject 1> says softly and chillingly: <d>你最不想忘掉的那段记忆。</d>
+
+overall_soundscape:
+Clockwork ticking slowing down to a crisp single mechanical click, distant rain outside, one quiet calm resonant male Mandarin voice. No background music.

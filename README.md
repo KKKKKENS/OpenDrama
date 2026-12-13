@@ -4,6 +4,17 @@
 
 **AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完。**
 
+### 实机端到端成片演示：《逆时当铺 · 最后一秒》（单卡 RTX 4060 8GB 本地直出）
+
+> **100% 原创实机演示**：从零生成角色/场景参考图 → `opendrama check` 机器核对 → `opendrama render` 本地 ComfyUI 多参考音画渲染 → 本地配乐 + 中英双语字幕 + −14 LUFS 混音导出，全程在单张 **RTX 4060 8 GB** 本地完成，不调用任何云端视频 API。
+
+| 实机成片动图预览（点击观看/下载完整 35 秒有声 HD MP4） | 剧照海报（角色与场景多镜一致性实测） |
+|---|---|
+| [![《逆时当铺 · 最后一秒》实机成片预览](docs/demo/sample-ep01-preview.gif)](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4) | [![《逆时当铺 · 最后一秒》海报](docs/demo/sample-ep01-poster.jpg)](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4) |
+
+- **观看 / 下载完整有声成片（含中文原声对白 + 原创配乐 + 双语字幕）**：[`sample-ep01.mp4`（34.7 s · 1280×720 @ 24 fps · 11.2 MB）](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)
+- **实机规格与耗时**：单卡 **RTX 4060 8 GB**，端到端约 **60 分钟**（5 张 `Qwen-Image 2.1` 角色/场景参考图 ~7.3 min + 5 段 `MiniMax H3 Ref2VA` 音画片段 ~50.3 min + `MiniMax Music 3` 原创配乐 ~2.7 min + `FFmpeg` 剪辑与 −14.1 LUFS 响度标准化 15 s），完整剧本、分镜与剪辑脚本见 [`examples/sample-ep01/`](examples/sample-ep01/)。
+
 > [!NOTE]
 > **OpenDrama Studio（Experimental Preview）现已上线**：本地可视化制片控制台，实时读取仓库配置、`examples/demo` 示例剧集、技能库与 `verify.mjs` 机器核对规则，并提供三线并发流转、终审返工与 BYOK API 配置的交互预览。真实 GPU 渲染与成片导出仍由下方 CLI（`opendrama run`）执行。
 

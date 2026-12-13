@@ -4,6 +4,17 @@ English | [中文](README.md)
 
 **The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents.**
 
+### End-to-End Real-Machine Demo: *The Reverse Pawnshop · Ep. 01* (Rendered Locally on RTX 4060 8GB)
+
+> **100% original real-hardware production**: character & set references → `opendrama check` machine verification → `opendrama render` local ComfyUI multi-reference AV generation → local underscore + bilingual subtitles + −14 LUFS mastering — rendered end-to-end locally on a single **NVIDIA RTX 4060 8 GB** with zero cloud video APIs.
+
+| Animated Highlight Preview (Click for Full 35s HD MP4 with Audio) | Hero Still (Cross-Shot Character & Set Consistency) |
+|---|---|
+| [![The Reverse Pawnshop Ep. 01 — End-to-End Preview](docs/demo/sample-ep01-preview.gif)](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4) | [![The Reverse Pawnshop Ep. 01 — Poster](docs/demo/sample-ep01-poster.jpg)](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4) |
+
+- **Watch / Download Full Finished MP4 (Mandarin dialogue + original score + bilingual subtitles)**: [`sample-ep01.mp4` (34.7 s · 1280×720 @ 24 fps · 11.2 MB)](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)
+- **Real-Machine Stats**: Rendered end-to-end locally on **RTX 4060 8 GB** via OpenDrama in **~60 min total** (5× `Qwen-Image 2.1` character/set refs ~7.3 min + 5× `MiniMax H3 Ref2VA` clips via `opendrama render` ~50.3 min + `MiniMax Music 3` instrumental score ~2.7 min + `FFmpeg` edit & −14.1 LUFS mastering 15 s). Full screenplay, prompts, and re-runnable edit script are in [`examples/sample-ep01/`](examples/sample-ep01/).
+
 > [!NOTE]
 > **OpenDrama Studio (Experimental Preview)** is included in `studio/`: a local visual production console that reads your live workspace config, `examples/demo`, skills, and real `pipeline/lib/verify.mjs` checks, while offering interactive previews of the 3-lane pipeline, final-gate rework, and BYOK `.env` generation. Actual GPU rendering and episode delivery are executed by the CLI (`opendrama run`).
 

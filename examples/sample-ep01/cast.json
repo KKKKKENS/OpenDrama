@@ -1,0 +1,18 @@
+{
+  "Q": {
+    "name": "苏晴",
+    "dir": "suqing",
+    "who": "courier and investigator, 25, sleek shoulder-length black hair with silver hairpin, dark charcoal belted trench coat over black turtleneck"
+  },
+  "M": {
+    "name": "沈默",
+    "dir": "shenmo",
+    "who": "enigmatic antique clockwork pawnshop keeper, 28, short black hair, thin gold wire-rimmed glasses, dark mandarin-collar coat with brushed brass buttons"
+  },
+  "P": {
+    "name": "逆时当铺",
+    "dir": "place-pawnshop",
+    "kind": "place",
+    "who": "midnight antique clockwork pawnshop interior, warm amber Edison desk lamp and brass clocks on walnut shelves, rain-streaked arched front window glowing with cyan neon"
+  }
+}

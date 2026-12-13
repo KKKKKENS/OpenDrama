@@ -1,0 +1,12 @@
+subject_definitions:
+<Subject 1> is Su Qing, a 25-year-old investigator in a dark charcoal trench coat, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is Shen Mo, the 28-year-old pawnshop keeper in a dark mandarin-collar coat and wire-rimmed glasses, defined by <Picture 3> (full body).
+<Subject 3> is the antique clockwork pawnshop, defined by <Picture 4> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Cinematic medium two-shot across the glass display counter inside <Subject 3>, balancing cool cyan rainlight from the arched window behind <Subject 1> on screen-left with warm golden tungsten lamp light around <Subject 2> on screen-right. <Subject 2> holds the faintly glowing brass pocket watch calmly above the velvet tray. <Subject 1> freezes in shock, leans forward with both hands braced on the glass counter, stares briefly at the watch, then lifts her intense dark eyes straight to <Subject 2>.
+[Shot 2] At 00:02.600 Closer angle favoring <Subject 1> over the dark shoulder of <Subject 2> screen-right as she presses forward tensely.
+<Subject 1> says tensely: <d>买时间？拿什么换？</d>
+
+overall_soundscape:
+Steady midnight rain on glass, rhythmic antique clockwork ticking, subtle glass counter tap, one sharp tense young female Mandarin voice. No background music.

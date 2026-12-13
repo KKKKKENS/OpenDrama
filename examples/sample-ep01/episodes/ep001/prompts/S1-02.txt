@@ -1,0 +1,10 @@
+subject_definitions:
+<Subject 1> is Shen Mo, a 28-year-old enigmatic pawnshop keeper wearing thin gold wire-rimmed glasses and a dark mandarin-collar coat, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is the antique clockwork pawnshop, defined by <Picture 3> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Cinematic medium close-up behind the walnut display counter of <Subject 2>, warm golden tungsten glow from the brass Edison desk lamp illuminating <Subject 1> screen-right against dark shelves lined with antique clocks. Unhurried and composed, <Subject 1> sets a brass jeweler loupe down on the counter, gently lifts a glowing antique brass pocket watch by its thin chain so it swings softly, and glances toward screen-left with a subtle knowing smile.
+<Subject 1> says calmly: <d>它不是坏了，是在替你买时间。</d>
+
+overall_soundscape:
+Soft steady ticking of dozens of antique clocks, quiet rain outside, delicate clink of a brass chain, one calm deep young male Mandarin voice. No background music.

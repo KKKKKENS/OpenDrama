@@ -1,13 +1,16 @@
 # your drama is yours: never commit footage, pictures, voices or screenplays of a real project
 *.mp4
 *.mov
+*.mkv
 *.wav
 *.mp3
 *.png
 *.jpg
 *.webp
+**/episodes/*/edit/
 !docs/assets/**
 !docs/screenshots/**
+!docs/demo/**
 opendrama.config.json
 workflow-api.json
 *.local.json

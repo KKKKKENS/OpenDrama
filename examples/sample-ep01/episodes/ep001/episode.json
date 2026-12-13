@@ -1,0 +1,46 @@
+{
+  "ep": 1,
+  "title": "逆时当铺 · 最后一秒",
+  "titleEn": "THE REVERSE PAWNSHOP · EP.01",
+  "next": "三年前的雨夜",
+  "nextEn": "The Rain Three Years Ago",
+  "segments": [
+    {
+      "id": "S1-01",
+      "seconds": 6,
+      "chars": ["Q", "P"],
+      "desc": "Su Qing bursts in from the midnight storm and slams a cracked glowing brass pocket watch ticking backwards onto the counter.",
+      "prompt": "prompts/S1-01.txt"
+    },
+    {
+      "id": "S1-02",
+      "seconds": 6,
+      "chars": ["M", "P"],
+      "desc": "Under the warm amber lamp, Shen Mo calmly lifts the glowing pocket watch by its chain and smiles faintly.",
+      "prompt": "prompts/S1-02.txt"
+    },
+    {
+      "id": "S1-03",
+      "seconds": 7,
+      "chars": ["Q", "M", "P"],
+      "faces": ["Q"],
+      "desc": "Across the display counter, Su Qing leans forward stunned and asks what the price of buying time is.",
+      "prompt": "prompts/S1-03.txt"
+    },
+    {
+      "id": "S1-04",
+      "seconds": 7,
+      "chars": ["M", "Q", "P"],
+      "faces": ["M"],
+      "desc": "Shen Mo holds the pocket watch up between them; the blue glow shimmers on his glasses as he names the price.",
+      "prompt": "prompts/S1-04.txt"
+    },
+    {
+      "id": "S1-05",
+      "seconds": 6,
+      "chars": ["Q", "P"],
+      "desc": "Bathed in cool cyan rainlight as the midnight chime rings, Su Qing grips the counter and accepts the deal.",
+      "prompt": "prompts/S1-05.txt"
+    }
+  ]
+}
