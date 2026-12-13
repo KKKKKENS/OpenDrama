@@ -66,13 +66,15 @@ node ../opendrama/pipeline/opendrama.mjs run 1 10     # 无人值守跑第 1～1
 node ../opendrama/pipeline/opendrama.mjs status       # 每集到哪一步了
 ```
 
-技能装给 agent：把 `skills/` 下的三个文件夹复制（或软链）到 `~/.claude/skills/`、`~/.codex/skills/` 等目录。
+技能装给 agent：把 `skills/` 下的文件夹复制（或软链）到 `~/.claude/skills/`、`~/.codex/skills/` 等目录。
 
 | 技能 | 做什么 |
 |---|---|
 | `drama-edit` | 剪辑标准：黄金 3 秒、去掉 AI 自带配乐、可商用配乐卡点、双语字幕、-14 LUFS；分现代都市和 3D 古装两套参考，OpenFilm 和 ffmpeg 两种后端 |
 | `drama-final-gate` | 成片终审：查什么、不查什么、三档结论的格式、已知误报 |
 | `drama-pipeline` | 让 agent 会跑、会看进度、会排查这条流水线 |
+| `openfilm-short-drama-editing` | 在 OpenFilm Studio 里剪现代都市短剧的导演剪辑标准（作者实际在用的原版） |
+| `openfilm-3d-historical-anime-editing` | 在 OpenFilm Studio 里剪 3D 古装、穿越、系统流漫剧的导演剪辑标准（作者实际在用的原版） |
 
 ## 项目文件夹
 

@@ -74,6 +74,8 @@ Install the skills by copying or linking `skills/*` into `~/.claude/skills/`, `~
 | `drama-edit` | Editing standard: 3-second hook, strip AI-made music, commercially safe music on the beat, bilingual subtitles, −14 LUFS; modern-urban and 3D-costume references; OpenFilm or ffmpeg backend |
 | `drama-final-gate` | Final review: what to flag, what not, verdict format, known false alarms |
 | `drama-pipeline` | Lets an agent run, monitor and debug the pipeline |
+| `openfilm-short-drama-editing` | Director's-cut standard for modern urban short dramas in OpenFilm Studio (the author's own working version) |
+| `openfilm-3d-historical-anime-editing` | Director's-cut standard for 3D costume, time-travel and system-flow dramas in OpenFilm Studio (the author's own working version) |
 
 ## Render backend
 
