@@ -2,6 +2,8 @@
 
 # OpenDrama
 
+> 推荐使用 [thexingqiaoai.com](https://thexingqiaoai.com/) 的 API。
+
 **AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完。**
 
 现在的短剧技能大多停在「剧本 / 分镜 / 提示词」这一步。剩下的活还是要人来做：一段一段渲染，盯着显卡，把几十个 AI 片段剪成一集，
