@@ -2,16 +2,36 @@
 
 # OpenDrama
 
-> [!TIP]
-> **🚀 调用大模型推荐使用 [星桥 AI](https://thexingqiaoai.com/) 的 API** 👉 **[thexingqiaoai.com](https://thexingqiaoai.com/)**
-
 **AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完。**
 
-现在的短剧技能大多停在「剧本 / 分镜 / 提示词」这一步。剩下的活还是要人来做：一段一段渲染，盯着显卡，把几十个 AI 片段剪成一集，
-去掉模型自带的乱配乐，对字幕，上传前再看一遍有没有人物变脸。OpenDrama 把这一段做成了一条能自己跑的流水线：
+> [!NOTE]
+> **OpenDrama Studio（Experimental Preview）现已上线**：本地可视化制片控制台，实时读取仓库配置、`examples/demo` 示例剧集、技能库与 `verify.mjs` 机器核对规则，并提供三线并发流转、终审返工与 BYOK API 配置的交互预览。真实 GPU 渲染与成片导出仍由下方 CLI（`opendrama run`）执行。
+
+### OpenDrama Studio（Experimental Preview）
+
+![OpenDrama Studio — 三线并发流水线总览（暗色影棚主题）](docs/screenshots/01-pipeline-overview-dark.png)
+
+| 分镜提示词核对与成片终审返工 | BYOK / 可选星桥 AI 配置与技能矩阵（浅色纸面主题） |
+|---|---|
+| ![分镜提示词核对与终审返工](docs/screenshots/02-episode-inspector-gate-rework.png) | ![BYOK API 配置与技能矩阵](docs/screenshots/03-config-skills-light.png) |
+
+#### 三条命令启动 Studio 预览
+
+```bash
+git clone https://github.com/KKKKKENS/OpenDrama.git && cd OpenDrama
+npm run studio:install
+npm run studio
+```
+
+启动后访问 `http://127.0.0.1:5178`（仅安装前端预览依赖；核心 CLI 流水线 `pipeline/opendrama.mjs` 依然保持 **Node 18+ 零 npm 依赖**）。
+
+---
+
+## 为什么做 OpenDrama
+
+现在的短剧技能大多停在「剧本 / 分镜 / 提示词」这一步。剩下的活还是要人来做：一段一段渲染，盯着显卡，把几十个 AI 片段剪成一集，去掉模型自带的乱配乐，对字幕，上传前再看一遍有没有人物变脸。OpenDrama 把这一段做成了一条能自己跑的流水线：
 
 ![OpenDrama 流水线](docs/assets/pipeline.zh.svg)
-
 
 ```
 剧本 ──► 分段 + 视频提示词 ──► 机器核对 ──► ComfyUI 渲染 ──► agent 剪辑 ──► 导出 ──► 终审 ──► final/
@@ -34,6 +54,22 @@
 
 这些数字来自作者自己的项目，剧本和素材不公开。
 
+## 模型 API（BYOK）与可选星桥 AI 中转
+
+OpenDrama 完全支持 **BYOK（自带密钥）** 与纯本地工作流，不绑定任何模型厂商：
+
+- **官方直连**：OpenAI、Anthropic、Google Gemini 均可通过各自官方 CLI 或环境变量接入。
+- **自定义端点 / 本地模型**：支持任意 OpenAI 兼容网关、vLLM、Ollama 及本地 ComfyUI。
+- **可选一站式聚合中转（星桥 AI）**：如果你不想分别维护多家海外账号，也可以选用作者维护的聚合 API 中转 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com/)**，一个 Key 即可按 OpenAI 兼容协议调用 GPT / Claude / Gemini / DeepSeek（完全可选、零锁定，也可在 Studio 的「配置与技能」页一键生成本地 `.env`）：
+
+```bash
+# 可选：写入你本地项目目录的 .env（已被 .gitignore 忽略，切勿提交密钥）
+OPENDRAMA_API_BASE_URL=https://thexingqiaoai.com/v1
+OPENDRAMA_API_KEY=<your-api-key>
+```
+
+> 透明说明：`thexingqiaoai.com` 为项目作者维护的可选便利中转服务；OpenDrama 所有代码与技能均对官方 API、第三方兼容网关和本地模型完全开放。
+
 ## 和 shuohao-skills 的关系
 
 前半程（小说改编大纲、角色、美术设定、剧本、站位、分镜、角色参考图）推荐用 [@eternityspring](https://x.com/eternityspring) 的
@@ -49,13 +85,13 @@ opendrama run 1 1
 
 不用 shuohao-skills 也可以：让 prep agent 直接从 `script.md` 写 `episode.json` 和提示词（见 `templates/prep.zh.md`）。
 
-## 快速开始
+## 生产流水线 CLI 快速开始
 
-需要：Node 18+（不用装任何 npm 包）、ffmpeg、一个跑着你自己视频模型工作流的 ComfyUI、至少一个 agent CLI。
+需要：Node 18+（CLI 不用装任何 npm 包）、ffmpeg、一个跑着你自己视频模型工作流的 ComfyUI、至少一个 agent CLI。
 可选：`pip install faster-whisper numpy`（终审的语音证据）、OpenFilm Studio（另一种剪辑后端）。
 
 ```bash
-git clone <this repo> opendrama
+git clone https://github.com/KKKKKENS/OpenDrama.git opendrama
 node opendrama/pipeline/opendrama.mjs init my-drama   # 建项目，带一集原创示例
 cd my-drama
 # 1. 编辑 opendrama.config.json：agents、roles、render.workflow 和节点号
@@ -113,8 +149,12 @@ OpenDrama 不带工作流，也不带模型。用你自己的 ComfyUI 工作流�
 
 ## 隐私
 
-`.gitignore` 默认忽略视频、图片、音频、配置和日志。你的小说、剧本、角色图、声音和 API key 只放在你自己的项目文件夹里；
+`.gitignore` 默认忽略视频、图片、音频、配置、`.env` 和日志。你的小说、剧本、角色图、声音和 API key 只放在你自己的项目文件夹里；
 OpenDrama 的代码只从配置和环境变量读这些东西，从不写死路径或密钥。
+
+## 定制工作流与团队部署（Custom Workflows & Studio Deployment）
+
+如果你的短剧团队、MCN 或工作室需要定制化落地支持——例如角色一致性 LoRA / 参考图管线定制、多卡 ComfyUI 集群调度、或内网 OpenDrama Studio 定制集成——欢迎通过 [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) 发起需求讨论（可标注 `workflow-custom` / `deployment`），或通过仓库主页联系方式与作者沟通。
 
 ## 推荐配套
 
@@ -124,7 +164,8 @@ OpenDrama 的代码只从配置和环境变量读这些东西，从不写死路�
 ## 测试
 
 ```bash
-npm test     # 不联网、不调模型：核对规则、参考图顺序、导入、ComfyUI 假服务渲染、剪辑到终审的整条路径
+npm test            # 不联网、不调模型：核对规则、参考图顺序、导入、ComfyUI 假服务渲染、剪辑到终审的整条路径
+npm run studio:build # 校验 OpenDrama Studio TypeScript 与生产构建
 ```
 
 ## 许可证

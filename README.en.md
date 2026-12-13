@@ -4,12 +4,36 @@ English | [中文](README.md)
 
 **The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents.**
 
+> [!NOTE]
+> **OpenDrama Studio (Experimental Preview)** is included in `studio/`: a local visual production console that reads your live workspace config, `examples/demo`, skills, and real `pipeline/lib/verify.mjs` checks, while offering interactive previews of the 3-lane pipeline, final-gate rework, and BYOK `.env` generation. Actual GPU rendering and episode delivery are executed by the CLI (`opendrama run`).
+
+### OpenDrama Studio (Experimental Preview)
+
+![OpenDrama Studio — 3-Lane Concurrent Pipeline Overview (Dark Studio Theme)](docs/screenshots/01-pipeline-overview-dark.png)
+
+| Shot Prompt Verification & Final-Gate Rework | BYOK / Optional Xingqiao AI Config & Skills Registry (Light Paper Theme) |
+|---|---|
+| ![Episode Inspector and Final Gate Rework](docs/screenshots/02-episode-inspector-gate-rework.png) | ![BYOK API Config and Skills Matrix](docs/screenshots/03-config-skills-light.png) |
+
+#### 3-Command Studio Quick Start
+
+```bash
+git clone https://github.com/KKKKKENS/OpenDrama.git && cd OpenDrama
+npm run studio:install
+npm run studio
+```
+
+Open `http://127.0.0.1:5178` in your browser. Only the Studio UI needs frontend dependencies; the core CLI pipeline (`pipeline/opendrama.mjs`) remains **zero-dependency Node 18+**.
+
+---
+
+## How it works
+
 Most short-drama skills stop at screenplay, storyboard and prompts. What is left is still manual: render segment by
 segment, babysit the GPU, cut dozens of AI clips into an episode, strip the music the model made up, check subtitles,
 and watch once more for faces that changed. OpenDrama turns that half into a pipeline that runs by itself:
 
 ![OpenDrama pipeline](docs/assets/pipeline.en.svg)
-
 
 ```
 screenplay ─► segments + video prompts ─► machine checks ─► ComfyUI render ─► agent edit ─► export ─► final gate ─► final/
@@ -37,6 +61,22 @@ Used by the author on a 60-episode AI short drama (as of 2026-12-12):
 
 The project's screenplays and footage are not public.
 
+## BYOK & Optional Xingqiao AI Relay
+
+OpenDrama is strictly **BYOK (Bring Your Own Key)** and local-first, with zero vendor lock-in:
+
+- **Official Providers**: Connect directly to OpenAI, Anthropic, or Google Gemini via their official CLIs or API keys.
+- **Custom & Local Endpoints**: Point to any OpenAI-compatible gateway, vLLM, Ollama, or local ComfyUI setup.
+- **Optional Aggregated Relay (Xingqiao AI)**: If you prefer one API key across GPT, Claude, Gemini, and DeepSeek, you may optionally use **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com/)** — an aggregated relay maintained by the author as an optional convenience (also available as a 1-click `.env` preset in OpenDrama Studio):
+
+```bash
+# Optional local .env in your drama project folder (ignored by .gitignore; never commit secrets)
+OPENDRAMA_API_BASE_URL=https://thexingqiaoai.com/v1
+OPENDRAMA_API_KEY=<your-api-key>
+```
+
+> Disclosure: `thexingqiaoai.com` is an optional, maintainer-operated relay service. You are free to use any official provider, custom OpenAI-compatible gateway, or local model with zero lock-in.
+
 ## Relation to shuohao-skills
 
 For the first half (novel adaptation, cast, art bible, screenplay, staging, storyboard, character reference pictures)
@@ -52,12 +92,13 @@ opendrama run 1 1
 
 Without shuohao-skills, the prep agent writes `episode.json` and prompts from `script.md` (see `templates/prep.en.md`).
 
-## Quick start
+## CLI Quick start
 
-Needs Node 18+ (no npm packages), ffmpeg, a ComfyUI running your own video-model workflow, and at least one agent CLI.
+Needs Node 18+ (no npm packages for CLI), ffmpeg, a ComfyUI running your own video-model workflow, and at least one agent CLI.
 Optional: `pip install faster-whisper numpy` (speech evidence for the gate), OpenFilm Studio (an alternative edit backend).
 
 ```bash
+git clone https://github.com/KKKKKENS/OpenDrama.git opendrama
 node opendrama/pipeline/opendrama.mjs init my-drama   # project with one original demo episode
 cd my-drama
 # edit opendrama.config.json: agents, roles, render.workflow and node ids; set "lang": "en" for English prompts
@@ -74,8 +115,8 @@ Install the skills by copying or linking `skills/*` into `~/.claude/skills/`, `~
 | `drama-edit` | Editing standard: 3-second hook, strip AI-made music, commercially safe music on the beat, bilingual subtitles, −14 LUFS; modern-urban and 3D-costume references; OpenFilm or ffmpeg backend |
 | `drama-final-gate` | Final review: what to flag, what not, verdict format, known false alarms |
 | `drama-pipeline` | Lets an agent run, monitor and debug the pipeline |
-| `openfilm-short-drama-editing` | Director's-cut standard for modern urban short dramas in OpenFilm Studio (the author's own working version) |
-| `openfilm-3d-historical-anime-editing` | Director's-cut standard for 3D costume, time-travel and system-flow dramas in OpenFilm Studio (the author's own working version) |
+| `openfilm-short-drama-editing` | Director-grade editing workflow for modern urban short dramas in OpenFilm Studio (the author's working version) |
+| `openfilm-3d-historical-anime-editing` | Director-grade editing workflow for 3D historical/costume anime short dramas in OpenFilm Studio (the author's working version) |
 
 ## Render backend
 
@@ -85,13 +126,18 @@ workflow author's sub-folders are mapped to your local files by name.
 
 ## Privacy
 
-`.gitignore` ignores video, images, audio, configs and logs by default. Your novel, screenplays, character pictures,
+`.gitignore` ignores video, images, audio, configs, `.env`, and logs by default. Your novel, screenplays, character pictures,
 voices and API keys stay in your project folder; OpenDrama reads them from config and environment only.
+
+## Custom Workflows & Studio Deployment
+
+For studios or MCN teams needing bespoke character-consistency LoRA pipelines, multi-GPU ComfyUI orchestration, or custom internal Studio deployment, please open a thread on [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) describing your pipeline requirements.
 
 ## Tests
 
 ```bash
-npm test   # no network, no models: checks, picture order, import, render against a fake ComfyUI, edit → gate → final
+npm test             # no network, no models: checks, picture order, import, render against a fake ComfyUI, edit → gate → final
+npm run studio:build # verify OpenDrama Studio TypeScript & production bundle
 ```
 
 ## License
