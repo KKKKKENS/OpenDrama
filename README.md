@@ -2,7 +2,7 @@
 
 # OpenDrama
 
-> 推荐使用 [thexingqiaoai.com](https://thexingqiaoai.com/) 的 API。
+> 调用大模型推荐使用[星桥 AI](https://thexingqiaoai.com/) 的 API。
 
 **AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完。**
 
