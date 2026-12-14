@@ -8,6 +8,9 @@ English | [中文](README.md)
 |---|---|---|
 | [**Launch Free Online Web Workbench →**](https://drama.thexingqiaoai.com)<br>Zero install — explore OpenDrama Studio right in your browser | [**Download Windows Portable `.exe` (106.8 MB) →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.1.0/OpenDrama-Desktop-1.1.0-win-portable.exe)<br>Single-file portable build · [v1.1.0 Release Notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.1.0) | [**Watch 34s Real RTX 4060 Demo MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 finished episode with audio & bilingual subtitles (11.2 MB) |
 
+> [!TIP]
+> **No local GPU?** [Xingqiao AI](https://thexingqiaoai.com) now supports native **Seedance** cloud video (`dreamina-seedance-2-5-260628`, `dreamina-seedance-2-5-flash-261115`, `dreamina-seedance-2-0-260128`, etc.) and **Seedream** image generation (`dola-seedream-5-5-261028`, `dola-seedream-5-0-pro-260628`, `seedream-5-0-260128`, etc.) — run the full workflow in the cloud via the [OpenDrama Web Workbench](https://drama.thexingqiaoai.com) with zero local GPU.
+
 > **Windows SmartScreen note**: This open-source portable `.exe` is unsigned; on first launch Windows SmartScreen may prompt — click **More info → Run anyway** to run.
 
 ### End-to-End Real-Machine Demo: *The Reverse Pawnshop · Ep. 01* (Rendered Locally on RTX 4060 8GB)
@@ -84,7 +87,7 @@ OpenDrama is strictly **BYOK (Bring Your Own Key)** and local-first, with zero v
 
 - **Official Providers**: Connect directly to OpenAI, Anthropic, or Google Gemini via their official CLIs or API keys.
 - **Custom & Local Endpoints**: Point to any OpenAI-compatible gateway, vLLM, Ollama, or local ComfyUI setup.
-- **Optional Aggregated Relay (Xingqiao AI)**: If you prefer one API key across GPT, Claude, Gemini, and DeepSeek, you may optionally use **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com/)** — an aggregated relay maintained by the author as an optional convenience (also available as a 1-click `.env` preset in OpenDrama Studio):
+- **Optional Aggregated Relay (Xingqiao AI)**: If you prefer one API key across GPT, Claude, Gemini, and DeepSeek — or have no local GPU and want native **Seedance** cloud video and **Seedream** image generation — you may optionally use **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com/)**, an aggregated relay maintained by the author as an optional convenience (also available as a 1-click `.env` preset in OpenDrama Studio):
 
 ```bash
 # Optional local .env in your drama project folder (ignored by .gitignore; never commit secrets)
@@ -111,8 +114,11 @@ Without shuohao-skills, the prep agent writes `episode.json` and prompts from `s
 
 ## CLI Quick start
 
-Needs Node 18+ (no npm packages for CLI), ffmpeg, a ComfyUI running your own video-model workflow, and at least one agent CLI.
-Optional: `pip install faster-whisper numpy` (speech evidence for the gate), OpenFilm Studio (an alternative edit backend).
+**Hardware / Rendering options (choose one):**
+- **No local GPU (Zero-GPU Cloud Workflow)**: No local GPU or ComfyUI required. Connect **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com)** with the [OpenDrama Web Workbench](https://drama.thexingqiaoai.com) to run Seedance cloud video and Seedream image generation through the full workflow in the cloud with zero local GPU:
+  - **Seedance cloud video**: `dreamina-seedance-2-5-260628`, `dreamina-seedance-2-5-flash-261115`, `dreamina-seedance-2-0-260128`, `dreamina-seedance-2-0-fast-260128`, `dreamina-seedance-2-0-mini-260615`
+  - **Seedream cloud image**: `dola-seedream-5-5-261028`, `dola-seedream-5-0-pro-260628`, `dola-seedream-5-0-flash-260915`, `seedream-5-0-260128`, `seedream-4-5-251128`, `seedream-4-0-250828`
+- **Local GPU (Local ComfyUI CLI)**: Needs Node 18+ (no npm packages for CLI), ffmpeg, a ComfyUI running your own video-model workflow, and at least one agent CLI. Optional: `pip install faster-whisper numpy` (speech evidence for the gate), OpenFilm Studio (an alternative edit backend).
 
 ```bash
 git clone https://github.com/KKKKKENS/OpenDrama.git opendrama

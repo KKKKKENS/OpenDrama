@@ -8,6 +8,9 @@
 |---|---|---|
 | [**打开在线免费网页版工作台 →**](https://drama.thexingqiaoai.com)<br>零安装，浏览器直接体验 OpenDrama Studio 制片台 | [**一键下载 Windows 便携版 `.exe`（106.8 MB）→**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.1.0/OpenDrama-Desktop-1.1.0-win-portable.exe)<br>单文件免安装 · [查看 v1.1.0 Release 发布说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.1.0) | [**观看 34 秒 RTX 4060 真机成片 MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 有声双语成片（11.2 MB） |
 
+> [!TIP]
+> **家里没有本地显卡？** [星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com) API 已原生接入字节 **Seedance** 视频（`dreamina-seedance-2-5-260628`、`dreamina-seedance-2-5-flash-261115`、`dreamina-seedance-2-0-260128` 等）与 **Seedream** 生图模型（`dola-seedream-5-5-261028`、`dola-seedream-5-0-pro-260628`、`seedream-5-0-260128` 等），配合 [OpenDrama 网页工作台](https://drama.thexingqiaoai.com) 零显卡也能云端跑通全流程。
+
 > **Windows 首次运行提示**：当前开源构建暂未进行商业代码签名，首次双击运行若弹出 Windows SmartScreen 拦截提示，点击 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可启动。
 
 ### 实机端到端成片演示：《逆时当铺 · 最后一秒》（单卡 RTX 4060 8GB 本地直出）
@@ -77,7 +80,7 @@ OpenDrama 完全支持 **BYOK（自带密钥）** 与纯本地工作流，不绑
 
 - **官方直连**：OpenAI、Anthropic、Google Gemini 均可通过各自官方 CLI 或环境变量接入。
 - **自定义端点 / 本地模型**：支持任意 OpenAI 兼容网关、vLLM、Ollama 及本地 ComfyUI。
-- **可选一站式聚合中转（星桥 AI）**：如果你不想分别维护多家海外账号，也可以选用作者维护的聚合 API 中转 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com/)**，一个 Key 即可按 OpenAI 兼容协议调用 GPT / Claude / Gemini / DeepSeek（完全可选、零锁定，也可在 Studio 的「配置与技能」页一键生成本地 `.env`）：
+- **可选一站式聚合中转（星桥 AI）**：如果你不想分别维护多家海外账号，或家里没有本地显卡，也可以选用作者维护的聚合 API 中转 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com/)**，一个 Key 即可按 OpenAI 兼容协议调用 GPT / Claude / Gemini / DeepSeek 以及原生 **Seedance** 云端视频与 **Seedream** 云端生图模型（完全可选、零锁定，也可在 Studio 的「配置与技能」页一键生成本地 `.env`）：
 
 ```bash
 # 可选：写入你本地项目目录的 .env（已被 .gitignore 忽略，切勿提交密钥）
@@ -104,8 +107,11 @@ opendrama run 1 1
 
 ## 生产流水线 CLI 快速开始
 
-需要：Node 18+（CLI 不用装任何 npm 包）、ffmpeg、一个跑着你自己视频模型工作流的 ComfyUI、至少一个 agent CLI。
-可选：`pip install faster-whisper numpy`（终审的语音证据）、OpenFilm Studio（另一种剪辑后端）。
+**硬件 / 渲染方式（二选一）：**
+- **无本地显卡（零 GPU 云端全流程）**：无需本地显卡或 ComfyUI。使用 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com)** API 即可原生调用字节云端视频与生图模型，配合 [OpenDrama 网页工作台](https://drama.thexingqiaoai.com) 零显卡也能云端跑通全流程：
+  - **Seedance 云端视频**：`dreamina-seedance-2-5-260628`、`dreamina-seedance-2-5-flash-261115`、`dreamina-seedance-2-0-260128`、`dreamina-seedance-2-0-fast-260128`、`dreamina-seedance-2-0-mini-260615`
+  - **Seedream 云端生图**：`dola-seedream-5-5-261028`、`dola-seedream-5-0-pro-260628`、`dola-seedream-5-0-flash-260915`、`seedream-5-0-260128`、`seedream-4-5-251128`、`seedream-4-0-250828`
+- **本地显卡（纯本地 ComfyUI）**：需要 Node 18+（CLI 不用装任何 npm 包）、ffmpeg、一个跑着你自己视频模型工作流的 ComfyUI、至少一个 agent CLI。可选：`pip install faster-whisper numpy`（终审的语音证据）、OpenFilm Studio（另一种剪辑后端）。
 
 ```bash
 git clone https://github.com/KKKKKENS/OpenDrama.git opendrama
