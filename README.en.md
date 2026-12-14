@@ -4,9 +4,9 @@ English | [中文](README.md)
 
 **The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents.**
 
-| Free Online Web Workbench (Zero Install) | Download Windows Portable `.exe` (v1.1.0) | Watch 34s Real RTX 4060 Demo MP4 |
+| Free Online Web Workbench (Zero Install) | Download Windows Portable `.exe` (v1.2.0) | Watch 34s Real RTX 4060 Demo MP4 |
 |---|---|---|
-| [**Launch Free Online Web Workbench →**](https://drama.thexingqiaoai.com)<br>Zero install — explore OpenDrama Studio right in your browser | [**Download Windows Portable `.exe` (106.8 MB) →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.1.0/OpenDrama-Desktop-1.1.0-win-portable.exe)<br>Single-file portable build · [v1.1.0 Release Notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.1.0) | [**Watch 34s Real RTX 4060 Demo MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 finished episode with audio & bilingual subtitles (11.2 MB) |
+| [**Launch Free Online Web Workbench →**](https://drama.thexingqiaoai.com)<br>Zero install — explore OpenDrama Studio right in your browser | [**Download Windows Portable `.exe` (106.8 MB) →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.2.0/OpenDrama-Desktop-1.2.0-win-portable.exe)<br>Single-file portable build · [v1.2.0 Release Notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.2.0) | [**Watch 34s Real RTX 4060 Demo MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 finished episode with audio & bilingual subtitles (11.2 MB) |
 
 > [!TIP]
 > **No local GPU?** [Xingqiao AI](https://thexingqiaoai.com) now supports native **Seedance** cloud video (`dreamina-seedance-2-5-260628`, `dreamina-seedance-2-5-flash-261115`, `dreamina-seedance-2-0-260128`, etc.) and **Seedream** image generation (`dola-seedream-5-5-261028`, `dola-seedream-5-0-pro-260628`, `seedream-5-0-260128`, etc.) — run the full workflow in the cloud via the [OpenDrama Web Workbench](https://drama.thexingqiaoai.com) with zero local GPU.

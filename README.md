@@ -4,9 +4,9 @@
 
 **AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完。**
 
-| 在线免费网页版（零安装） | 一键下载 Windows 便携版 `.exe`（v1.1.0） | 观看 34 秒 RTX 4060 真机成片 |
+| 在线免费网页版（零安装） | 一键下载 Windows 便携版 `.exe`（v1.2.0） | 观看 34 秒 RTX 4060 真机成片 |
 |---|---|---|
-| [**打开在线免费网页版工作台 →**](https://drama.thexingqiaoai.com)<br>零安装，浏览器直接体验 OpenDrama Studio 制片台 | [**一键下载 Windows 便携版 `.exe`（106.8 MB）→**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.1.0/OpenDrama-Desktop-1.1.0-win-portable.exe)<br>单文件免安装 · [查看 v1.1.0 Release 发布说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.1.0) | [**观看 34 秒 RTX 4060 真机成片 MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 有声双语成片（11.2 MB） |
+| [**打开在线免费网页版工作台 →**](https://drama.thexingqiaoai.com)<br>零安装，浏览器直接体验 OpenDrama Studio 制片台 | [**一键下载 Windows 便携版 `.exe`（106.8 MB）→**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.2.0/OpenDrama-Desktop-1.2.0-win-portable.exe)<br>单文件免安装 · [查看 v1.2.0 Release 发布说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v1.2.0) | [**观看 34 秒 RTX 4060 真机成片 MP4 →**](https://github.com/KKKKKENS/OpenDrama/releases/download/v1.0.0/sample-ep01.mp4)<br>1280×720 有声双语成片（11.2 MB） |
 
 > [!TIP]
 > **家里没有本地显卡？** [星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com) API 已原生接入字节 **Seedance** 视频（`dreamina-seedance-2-5-260628`、`dreamina-seedance-2-5-flash-261115`、`dreamina-seedance-2-0-260128` 等）与 **Seedream** 生图模型（`dola-seedream-5-5-261028`、`dola-seedream-5-0-pro-260628`、`seedream-5-0-260128` 等），配合 [OpenDrama 网页工作台](https://drama.thexingqiaoai.com) 零显卡也能云端跑通全流程。
