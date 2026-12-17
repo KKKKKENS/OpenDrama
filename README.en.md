@@ -4,7 +4,6 @@
 
 ### The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents
 
-[![GitHub stars](https://img.shields.io/github/stars/KKKKKENS/OpenDrama?style=flat&logo=github&color=f2b45a)](https://github.com/KKKKKENS/OpenDrama)
 [![License](https://img.shields.io/badge/license-Apache--2.0-3b6fd6)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v2.1.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -340,16 +339,6 @@ Run the same command again. Every step leaves files, so finished steps are skipp
 For studios or MCN teams needing bespoke character-consistency LoRA pipelines, multi-GPU ComfyUI orchestration, or custom internal Studio deployment, please open a thread on [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) describing your pipeline requirements.
 
 </details>
-
-## ⭐ Star History
-
-<a href="https://www.star-history.com/#KKKKKENS/OpenDrama&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date" width="600" />
- </picture>
-</a>
 
 ## 🙏 Acknowledgements
 

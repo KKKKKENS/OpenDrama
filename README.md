@@ -4,7 +4,6 @@
 
 ### AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完
 
-[![GitHub stars](https://img.shields.io/github/stars/KKKKKENS/OpenDrama?style=flat&logo=github&color=f2b45a)](https://github.com/KKKKKENS/OpenDrama)
 [![License](https://img.shields.io/badge/license-Apache--2.0-3b6fd6)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v2.1.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -332,16 +331,6 @@ npm run studio:build # 校验 OpenDrama Studio TypeScript 与生产构建
 例如角色一致性 LoRA / 参考图管线定制、多卡 ComfyUI 集群调度、或内网 OpenDrama Studio 定制集成，欢迎在 [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) 发起需求讨论（可标注 `workflow-custom` / `deployment`），或通过仓库主页联系方式与作者沟通。
 
 </details>
-
-## ⭐ Star History
-
-<a href="https://www.star-history.com/#KKKKKENS/OpenDrama&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=KKKKKENS/OpenDrama&type=Date" width="600" />
- </picture>
-</a>
 
 ## 🙏 致谢
 
