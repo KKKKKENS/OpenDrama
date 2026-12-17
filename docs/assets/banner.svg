@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a2b"/><stop offset="1" stop-color="#262040"/></linearGradient>
+<linearGradient id="lane" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b6fd6"/><stop offset=".5" stop-color="#d9822b"/><stop offset="1" stop-color="#2f9e6b"/></linearGradient>
+</defs>
+<rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+<g fill="#ffffff" opacity=".08">
+<rect x="0" y="22" width="1280" height="34"/><rect x="0" y="264" width="1280" height="34"/>
+</g>
+<g fill="#141a2b">
+<rect x="30" y="30" width="22" height="18" rx="4"/><rect x="90" y="30" width="22" height="18" rx="4"/><rect x="150" y="30" width="22" height="18" rx="4"/><rect x="210" y="30" width="22" height="18" rx="4"/><rect x="270" y="30" width="22" height="18" rx="4"/><rect x="330" y="30" width="22" height="18" rx="4"/><rect x="390" y="30" width="22" height="18" rx="4"/><rect x="450" y="30" width="22" height="18" rx="4"/><rect x="510" y="30" width="22" height="18" rx="4"/><rect x="570" y="30" width="22" height="18" rx="4"/><rect x="630" y="30" width="22" height="18" rx="4"/><rect x="690" y="30" width="22" height="18" rx="4"/><rect x="750" y="30" width="22" height="18" rx="4"/><rect x="810" y="30" width="22" height="18" rx="4"/><rect x="870" y="30" width="22" height="18" rx="4"/><rect x="930" y="30" width="22" height="18" rx="4"/><rect x="990" y="30" width="22" height="18" rx="4"/><rect x="1050" y="30" width="22" height="18" rx="4"/><rect x="1110" y="30" width="22" height="18" rx="4"/><rect x="1170" y="30" width="22" height="18" rx="4"/><rect x="1230" y="30" width="22" height="18" rx="4"/>
+<rect x="30" y="272" width="22" height="18" rx="4"/><rect x="90" y="272" width="22" height="18" rx="4"/><rect x="150" y="272" width="22" height="18" rx="4"/><rect x="210" y="272" width="22" height="18" rx="4"/><rect x="270" y="272" width="22" height="18" rx="4"/><rect x="330" y="272" width="22" height="18" rx="4"/><rect x="390" y="272" width="22" height="18" rx="4"/><rect x="450" y="272" width="22" height="18" rx="4"/><rect x="510" y="272" width="22" height="18" rx="4"/><rect x="570" y="272" width="22" height="18" rx="4"/><rect x="630" y="272" width="22" height="18" rx="4"/><rect x="690" y="272" width="22" height="18" rx="4"/><rect x="750" y="272" width="22" height="18" rx="4"/><rect x="810" y="272" width="22" height="18" rx="4"/><rect x="870" y="272" width="22" height="18" rx="4"/><rect x="930" y="272" width="22" height="18" rx="4"/><rect x="990" y="272" width="22" height="18" rx="4"/><rect x="1050" y="272" width="22" height="18" rx="4"/><rect x="1110" y="272" width="22" height="18" rx="4"/><rect x="1170" y="272" width="22" height="18" rx="4"/><rect x="1230" y="272" width="22" height="18" rx="4"/>
+</g>
+<g transform="translate(330,160)">
+<circle r="58" fill="none" stroke="url(#lane)" stroke-width="8"/>
+<path d="M-18,-30 L34,0 L-18,30 Z" fill="#ffffff"/>
+</g>
+<text x="420" y="168" font-size="88" font-weight="800" fill="#ffffff" letter-spacing="1">Open<tspan fill="#f2b45a">Drama</tspan></text>
+<rect x="424" y="192" width="520" height="6" rx="3" fill="url(#lane)"/>
+<text x="424" y="232" font-size="22" fill="#c7cbe0" letter-spacing="3">PROMPTS  ►  RENDER  ►  EDIT  ►  FINAL GATE</text>
+</svg>
