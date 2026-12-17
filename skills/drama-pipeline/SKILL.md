@@ -6,7 +6,7 @@ description: >-
   Use when asked to run, resume, check on or debug an AI short-drama production pipeline
   (跑流水线、看看第几集到哪了、为什么卡住、导入分镜投产包、opendrama).
 metadata:
-  license: Apache-2.0
+  license: PolyForm-Noncommercial-1.0.0
   part-of: OpenDrama
 ---
 

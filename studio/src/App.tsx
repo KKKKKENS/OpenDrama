@@ -399,7 +399,7 @@ export function App() {
       <footer className="studio-footer">
         <div className="studio-footer__inner">
           <span>
-            OpenDrama Studio · Experimental Preview · Apache-2.0（本地预览控制台：界面交互不触发真实 GPU 渲染，不落盘密钥）
+            OpenDrama Studio · Experimental Preview · 源码公开，非商用免费（本地预览控制台：界面交互不触发真实 GPU 渲染，不落盘密钥）
           </span>
           <span className="mono">
             {liveSynced ? 'Live Workspace' : 'Snapshot'} · {seed.sourceLabel}

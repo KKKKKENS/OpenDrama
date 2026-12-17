@@ -1,7 +1,10 @@
 OpenDrama
-Copyright 2026 OpenDrama contributors
+Copyright 2026 KKKKKENS
 
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+Source-available, free for non-commercial use under the PolyForm Noncommercial License 1.0.0
+(see LICENSE). Commercial use of the software needs a separate license (see COMMERCIAL.md).
+Output you create with OpenDrama is yours and is not restricted by this license.
+Versions up to and including v2.1.0 were released under the Apache License, Version 2.0.
 
 OpenDrama contains no third-party code, models, workflows or media. It is designed to work with,
 and gratefully acknowledges, the following separate projects. Each keeps its own licence and must be

@@ -6,7 +6,7 @@ description: >-
   Use when editing an AI-generated short-drama episode from raw clips (剪短剧、剪辑这一集、AI 短剧剪辑、
   assemble episode, edit AI drama clips), unattended or with a human.
 metadata:
-  license: Apache-2.0
+  license: PolyForm-Noncommercial-1.0.0
   part-of: OpenDrama
 ---
 

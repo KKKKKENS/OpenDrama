@@ -4,7 +4,7 @@
 
 ### The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-3b6fd6)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-3b6fd6)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v2.1.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Web](https://img.shields.io/badge/web_app-drama.thexingqiaoai.com-d9822b)](https://drama.thexingqiaoai.com)
@@ -95,7 +95,7 @@ Open **[drama.thexingqiaoai.com](https://drama.thexingqiaoai.com)**, enter your 
 Download **[OpenDrama-Desktop-2.1.0-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.1.0/OpenDrama-Desktop-2.1.0-win-portable.exe)** (106.8 MB, single-file portable) and double-click it.
 
 > [!NOTE]
-> This open-source portable `.exe` is unsigned. On first launch Windows SmartScreen may prompt: click **More info → Run anyway**.
+> This portable `.exe` is unsigned. On first launch Windows SmartScreen may prompt: click **More info → Run anyway**.
 
 ### Option 3: CLI pipeline (local GPU + ComfyUI, unattended)
 
@@ -301,7 +301,7 @@ Yes. Use the [web app](https://drama.thexingqiaoai.com) or the Windows desktop a
 <details>
 <summary>Windows SmartScreen blocks the .exe. What now?</summary>
 
-The open-source build is not code-signed. Click **More info → Run anyway**.
+The current build is not code-signed. Click **More info → Run anyway**.
 
 </details>
 
@@ -334,9 +334,18 @@ Run the same command again. Every step leaves files, so finished steps are skipp
 </details>
 
 <details>
+<summary>Can I use it commercially? Who owns the videos I make?</summary>
+
+OpenDrama is source-available and free for personal, study, research and noncommercial use. Commercial use of the software itself (selling a modified version, running it as a paid service, building it into a commercial product, commercial use inside a company and so on) needs a license first: email admin.thexingqiaoai@gmail.com.
+
+Videos, scripts, images, prompts and other output you create with OpenDrama are yours and may be used commercially without restriction. See [COMMERCIAL.md](COMMERCIAL.md).
+
+</details>
+
+<details>
 <summary>Custom workflows or studio deployment for a team?</summary>
 
-For studios or MCN teams needing bespoke character-consistency LoRA pipelines, multi-GPU ComfyUI orchestration, or custom internal Studio deployment, please open a thread on [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) describing your pipeline requirements.
+For studios or MCN teams needing bespoke character-consistency LoRA pipelines, multi-GPU ComfyUI orchestration, or custom internal Studio deployment, please open a thread on [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) describing your pipeline requirements, or email admin.thexingqiaoai@gmail.com. Commercial licensing goes through the same address.
 
 </details>
 
@@ -347,4 +356,11 @@ For studios or MCN teams needing bespoke character-consistency LoRA pipelines, m
 
 ## 📝 License
 
-Apache-2.0, see [LICENSE](LICENSE). Third-party acknowledgements in [NOTICE](NOTICE).
+Source-available, free for non-commercial use: [PolyForm Noncommercial 1.0.0](LICENSE).
+
+- Free for personal, study, research and noncommercial use.
+- Commercial use of the software itself (selling a modified version, a paid service, commercial integration and so on) needs a license: email admin.thexingqiaoai@gmail.com.
+- Output you create with OpenDrama (videos, scripts, images, prompts and so on) belongs to you and may be used commercially without restriction.
+- Versions up to and including v2.1.0 were released under Apache-2.0.
+
+See [COMMERCIAL.md](COMMERCIAL.md). Third-party acknowledgements in [NOTICE](NOTICE).

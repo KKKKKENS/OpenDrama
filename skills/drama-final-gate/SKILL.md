@@ -6,7 +6,7 @@ description: >-
   先别上传。看不了视频的模型用每秒一帧加本地语音识别来审。Use when reviewing a finished AI short-drama episode
   before publishing (终审、成片审核、上传前检查、final review, QC an episode).
 metadata:
-  license: Apache-2.0
+  license: PolyForm-Noncommercial-1.0.0
   part-of: OpenDrama
 ---
 

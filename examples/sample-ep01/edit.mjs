@@ -109,7 +109,7 @@ dialogueLines.push(
   `Dialogue: 2,${fmtAss(e0)},${fmtAss(e1)},EndKicker,,0,0,0,,{\\an5\\pos(640,262)\\fsp6\\fad(450,500)}逆时当铺  ·  第一集 完`,
   `Dialogue: 2,${fmtAss(e0 + 0.20)},${fmtAss(e1)},EndNextZH,,0,0,0,,{\\an5\\pos(640,342)\\fsp8\\fad(450,500)}下集：《三年前的雨夜》`,
   `Dialogue: 2,${fmtAss(e0 + 0.35)},${fmtAss(e1)},EndNextEN,,0,0,0,,{\\an5\\pos(640,404)\\fsp4\\fad(450,500)}NEXT EPISODE  ·  THE RAIN THREE YEARS AGO`,
-  `Dialogue: 2,${fmtAss(e0 + 0.55)},${fmtAss(e1)},EndMeta,,0,0,0,,{\\an5\\pos(640,540)\\fsp2\\fad(500,500)}OpenDrama Open-Source Pipeline  ·  Rendered Locally on RTX 4060 8GB`
+  `Dialogue: 2,${fmtAss(e0 + 0.55)},${fmtAss(e1)},EndMeta,,0,0,0,,{\\an5\\pos(640,540)\\fsp2\\fad(500,500)}OpenDrama Pipeline  ·  Rendered Locally on RTX 4060 8GB`
 );
 
 const assContent = `[Script Info]

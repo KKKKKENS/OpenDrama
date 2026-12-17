@@ -1,6 +1,6 @@
 # Sample Episode 01 — 《逆时当铺 · 最后一秒》 (*The Reverse Pawnshop · Ep. 01*)
 
-A 100% original, copyright-free 5-shot micro-drama produced end-to-end on a single local **NVIDIA RTX 4060 8 GB** using the open-source **OpenDrama** pipeline:
+A 100% original, copyright-free 5-shot micro-drama produced end-to-end on a single local **NVIDIA RTX 4060 8 GB** using the **OpenDrama** pipeline:
 
 1. **Cast & Location References**: Generated locally via ComfyUI (`Qwen-Image 2.1`) — 2 original characters (`苏晴 / Su Qing`, `沈默 / Shen Mo`) + 1 neo-noir set (`逆时当铺 / Time Pawnshop`).
 2. **Pre-Render Machine Verification (`opendrama check 1`)**: Verified cast reference order, `<Picture N>` bindings, English-outside-dialogue formatting, and zero anonymous background figures before touching the GPU.

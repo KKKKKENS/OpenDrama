@@ -4,7 +4,7 @@
 
 ### AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-3b6fd6)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-3b6fd6)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v2.1.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Web](https://img.shields.io/badge/在线网页版-drama.thexingqiaoai.com-d9822b)](https://drama.thexingqiaoai.com)
@@ -95,7 +95,7 @@
 下载 **[OpenDrama-Desktop-2.1.0-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.1.0/OpenDrama-Desktop-2.1.0-win-portable.exe)**（106.8 MB，单文件免安装），双击运行。
 
 > [!NOTE]
-> 当前开源构建暂未进行商业代码签名，首次运行若弹出 Windows SmartScreen，点 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可。
+> 当前构建暂未进行代码签名，首次运行若弹出 Windows SmartScreen，点 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可。
 
 ### 方式三：CLI 流水线（本地显卡 + ComfyUI，无人值守）
 
@@ -293,7 +293,7 @@ npm run studio:build # 校验 OpenDrama Studio TypeScript 与生产构建
 <details>
 <summary>Windows 提示「已保护你的电脑」（SmartScreen），怎么办？</summary>
 
-当前开源构建没有商业代码签名。点 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可启动。
+当前构建没有代码签名。点 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可启动。
 
 </details>
 
@@ -326,9 +326,18 @@ npm run studio:build # 校验 OpenDrama Studio TypeScript 与生产构建
 </details>
 
 <details>
+<summary>能商用吗？我用它做出来的视频归谁？</summary>
+
+OpenDrama 源码公开，个人、学习、研究和非营利用途免费。拿软件本身做商业用途（改了卖、做付费服务、集成进商业产品、公司内部商用等）需要先拿授权，发邮件到 admin.thexingqiaoai@gmail.com。
+
+用 OpenDrama 生成的视频、剧本、图片、提示词等产出归你，可以自由商用，不受本许可证限制。详见 [COMMERCIAL.md](COMMERCIAL.md)。
+
+</details>
+
+<details>
 <summary>团队 / 工作室想要定制工作流或内网部署？</summary>
 
-例如角色一致性 LoRA / 参考图管线定制、多卡 ComfyUI 集群调度、或内网 OpenDrama Studio 定制集成，欢迎在 [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) 发起需求讨论（可标注 `workflow-custom` / `deployment`），或通过仓库主页联系方式与作者沟通。
+例如角色一致性 LoRA / 参考图管线定制、多卡 ComfyUI 集群调度、或内网 OpenDrama Studio 定制集成，欢迎在 [GitHub Issues](https://github.com/KKKKKENS/OpenDrama/issues) 发起需求讨论（可标注 `workflow-custom` / `deployment`），或发邮件到 admin.thexingqiaoai@gmail.com 与作者沟通。商用授权也走这个邮箱。
 
 </details>
 
@@ -339,4 +348,11 @@ npm run studio:build # 校验 OpenDrama Studio TypeScript 与生产构建
 
 ## 📝 许可证
 
-Apache-2.0，见 [LICENSE](LICENSE)。第三方项目的致谢和许可证说明见 [NOTICE](NOTICE)。
+源码公开，非商用免费：[PolyForm Noncommercial 1.0.0](LICENSE)。
+
+- 个人、学习、研究、非营利用途免费使用。
+- 拿软件本身做商业用途（改了卖、做付费服务、商用集成等）请先联系 admin.thexingqiaoai@gmail.com 获取授权。
+- 用 OpenDrama 生成的产出（视频、剧本、图片、提示词等）归使用者，可以自由商用，不受本许可证限制。
+- v2.1.0 及之前的版本按 Apache-2.0 发布。
+
+详见 [COMMERCIAL.md](COMMERCIAL.md)。第三方项目的致谢和许可证说明见 [NOTICE](NOTICE)。

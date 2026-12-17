@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Unattended AI short-drama pipeline for coding agents: prompts → ComfyUI clips → agent edit → final gate → publishable episodes.",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "bin": { "opendrama": "pipeline/opendrama.mjs" },
   "engines": { "node": ">=18" },
   "scripts": {
@@ -12,5 +12,5 @@
     "studio:install": "npm --prefix studio install",
     "studio:build": "npm --prefix studio run build"
   },
-  "files": ["pipeline", "skills", "templates", "examples", "config.example.json", "NOTICE"]
+  "files": ["pipeline", "skills", "templates", "examples", "config.example.json", "NOTICE", "COMMERCIAL.md"]
 }
