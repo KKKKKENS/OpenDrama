@@ -40,9 +40,9 @@ Logs: `<root>/pipeline.log` (everything) and per episode `episodes/epNNN/` (`pre
 | Re-edit after fixing by hand | delete `review/gate-failed.md`, then `opendrama edit 1` |
 | Review any video | `opendrama gate cut.mp4 script.md --next "…"` |
 
-## Local 8GB MiniMax H3 Ref2VA runner (standalone)
+## Local GPU MiniMax H3 Ref2VA runner (standalone, 8GB+ VRAM recommended)
 
-For a single 8GB card (tested on an RTX 4060 8GB) there is also a standalone Python runner in
+For a local GPU (8GB+ VRAM recommended, tested on an RTX 4060 8GB) there is also a standalone Python runner in
 `templates/h3-ref2va-8gb/` that renders a whole episode with MiniMax H3 Ref2VA (picture + native lip-synced audio
 in one pass) and finishes it on the CPU (Whisper subtitle timing, 2-pass loudnorm, BGM ducking, CN + RawH3 masters).
 It reads its own episode JSON or the H3 JSON exported from OpenDrama Studio step 4. Guide:

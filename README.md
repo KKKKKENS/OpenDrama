@@ -60,10 +60,10 @@
 
 ## 🆕 v2.2.0：双引擎制片台
 
-- **本地 8G 显存跑 MiniMax H3 Ref2VA**（RTX 4060 8GB 实测）：int8 混合 H3 + int8 Qwen3-VL 文本编码器 + fp32 音频 VAE，加低显存注意力 / 前馈分块，画面和原生对口型音频一次生成，不用外部 TTS。
+- **有本地显卡就能跑 MiniMax H3 Ref2VA**（推荐 8GB+ 显存，RTX 4060 8GB 实测）：int8 混合 H3 + int8 Qwen3-VL 文本编码器 + fp32 音频 VAE，加低显存注意力 / 前馈分块，画面和原生对口型音频一次生成，不用外部 TTS。
 - **Qwen-Image 2.1 多参考一致性**：每镜挂 3–4 张角色、道具、场景参考图，跨镜头跨集锁脸锁场景。
 - **整集无人值守**：逐镜断点续跑、技术故障静默重启 ComfyUI 重试一次、每集自动清缓存；本地 CPU faster-whisper 对齐中文字幕，两遍响度标准化 + BGM 闪避，输出 CN 发布版 + RawH3 裸拼二剪版。
-- **新模板**：[`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) 独立运行器 + [8G 显存 H3 教程](docs/h3-ref2va-8gb-guide.zh.md)；网页版步骤 4 导出的 H3 JSON 自带 `local_h3_ref2va` 段，可直接喂给它。
+- **新模板**：[`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) 独立运行器 + [本地显卡 H3 教程（推荐 8GB+ 显存）](docs/h3-ref2va-8gb-guide.zh.md)；网页版步骤 4 导出的 H3 JSON 自带 `local_h3_ref2va` 段，可直接喂给它。
 - **云端 Seedance 费用预估与防重复扣费**：视频接口是星桥时先显示每镜和整批的人民币预估；停止等待后重新提交要二次确认，连点和批量 / 单镜重叠提交会被拦下。
 - 网页版 [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) 与 Windows 便携版 [v2.2.0](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0) 同步更新；继续按 PolyForm Noncommercial 1.0.0 源码公开、非商用免费。
 
@@ -74,7 +74,7 @@
 - 🔋 **额度用完不算失败**：每个角色可配一串 agent（Claude Code、Codex、Gemini CLI……），一个没额度就换下一个。
 - 🔍 **渲染前先机器核对**：参考图、`<Picture N>` 顺序、台词外的中文、「无名人影」，不过关不花显卡。
 - 🛡️ **终审只审成片，审不成就不放行**：看不了视频的模型用每秒一帧 + 本地语音识别；没有结论一律「先别上传」。
-- ☁️ **云端 / 本地双引擎**：零显卡切到云端 Seedance 逐镜或批量出 MP4（出片前先看预估费用，防重复扣费）；有 8G 显卡切回本地 ComfyUI 跑 MiniMax H3 Ref2VA，对口型、音画一次出。
+- ☁️ **云端 / 本地双引擎**：零显卡切到云端 Seedance 逐镜或批量出 MP4（出片前先看预估费用，防重复扣费）；有本地显卡（推荐 8GB+ 显存，RTX 4060 8GB 实测）切回本地 ComfyUI 跑 MiniMax H3 Ref2VA，对口型、音画一次出。
 - 🔑 **BYOK、零锁定**：官方 API、任意 OpenAI 兼容网关、vLLM、Ollama、本地 ComfyUI 都能接；v2.1.0 起云端视频可单独选服务商和 Key。
 - 🧩 **接得上 shuohao-skills**：直接导入 `novel-storyboard` 的 H3 投产包，前半程到后半程一条线。
 

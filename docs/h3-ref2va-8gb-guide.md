@@ -1,9 +1,9 @@
-# MiniMax H3 Ref2VA on an 8GB GPU
+# MiniMax H3 Ref2VA on a Local GPU (8GB+ VRAM recommended)
 
 [简体中文](h3-ref2va-8gb-guide.zh.md) | English
 
 OpenDrama v2.2 has two render engines. **Cloud Seedance** needs no GPU (bring your own key in the web workbench).
-**Local MiniMax H3 Ref2VA** runs on a single 8GB card, tested on an **RTX 4060 8GB**, and generates picture and
+**Local MiniMax H3 Ref2VA** runs on your local GPU (8GB+ VRAM recommended, tested on an **RTX 4060 8GB**) and generates picture and
 **native lip-synced audio** (dialogue, delivery, ambience) in one sampling pass, so no external TTS or lip-sync
 tool is needed.
 

@@ -1,9 +1,9 @@
-# 8G 显存本地跑 MiniMax H3 Ref2VA
+# 有本地显卡跑 MiniMax H3 Ref2VA（推荐 8GB+ 显存）
 
 简体中文 | [English](h3-ref2va-8gb-guide.md)
 
 OpenDrama v2.2 有两套出片引擎。**云端 Seedance** 不要显卡（网页工作台自带 Key 即可）。**本地 MiniMax H3 Ref2VA**
-一张 8G 显卡就能跑（**RTX 4060 8GB** 实测），画面和**原生对口型音频**（对白、语气、环境声）在同一次采样里生成，
+有本地显卡就能跑（推荐 8GB+ 显存，**RTX 4060 8GB** 实测），画面和**原生对口型音频**（对白、语气、环境声）在同一次采样里生成，
 不用再接外部 TTS 或对口型工具。
 
 本文讲本地引擎和独立运行器 [`templates/h3-ref2va-8gb/`](../templates/h3-ref2va-8gb/)。它来自一整季无人值守出片的真实配置，

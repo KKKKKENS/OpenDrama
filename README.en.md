@@ -60,10 +60,10 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 
 ## 🆕 v2.2.0: Dual-Engine Studio
 
-- **MiniMax H3 Ref2VA on an 8GB GPU** (tested on RTX 4060 8GB): int8 hybrid H3 + int8 Qwen3-VL text encoder + fp32 audio VAE with low-VRAM attention / feed-forward chunking. Picture and native lip-synced audio in one pass, no external TTS.
+- **MiniMax H3 Ref2VA on your local GPU** (8GB+ VRAM recommended, tested on RTX 4060 8GB): int8 hybrid H3 + int8 Qwen3-VL text encoder + fp32 audio VAE with low-VRAM attention / feed-forward chunking. Picture and native lip-synced audio in one pass, no external TTS.
 - **Qwen-Image 2.1 multi-reference consistency**: 3–4 character, prop and set references per shot keep faces and locations stable across shots and episodes.
 - **Unattended episodes**: per-shot checkpoint resume, one silent ComfyUI restart-and-retry on technical failures, per-episode cache cleanup; local CPU faster-whisper subtitle timing, 2-pass loudness normalization with BGM ducking, and two masters (CN publishable + RawH3 bare cut).
-- **New template**: the standalone runner in [`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) and the [8GB H3 guide](docs/h3-ref2va-8gb-guide.md). The H3 JSON exported in web step 4 now carries a `local_h3_ref2va` block the runner reads as is.
+- **New template**: the standalone runner in [`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) and the [local GPU H3 guide (8GB+ VRAM recommended)](docs/h3-ref2va-8gb-guide.md). The H3 JSON exported in web step 4 now carries a `local_h3_ref2va` block the runner reads as is.
 - **Cloud Seedance cost preview and paid-retry guard**: per-shot and batch CNY estimates when the video endpoint is Xingqiao; a new paid render after a stop needs confirmation, and double or overlapping submits are blocked.
 - Web workbench [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) and the Windows portable app [v2.2.0](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0) updated together; still source-available and free for non-commercial use under PolyForm Noncommercial 1.0.0.
 
@@ -74,7 +74,7 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 - 🔋 **Out of quota is not a failure**: each role has an ordered list of agents (Claude Code, Codex, Gemini CLI, …); one runs out, the next takes over.
 - 🔍 **Machine checks before rendering**: reference pictures, `<Picture N>` order, Chinese outside dialogue, anonymous people on screens. Fail = no GPU spent.
 - 🛡️ **The gate reviews the final cut only, and never passes by default**: one frame per second plus local speech recognition for agents that cannot watch video; no verdict counts as hold.
-- ☁️ **Cloud or local engine**: no GPU? Switch to cloud Seedance for per-shot or batch MP4s, with a cost preview and duplicate-billing guard. Have an 8GB card? Run MiniMax H3 Ref2VA in local ComfyUI for lip-synced audio and video in one pass.
+- ☁️ **Cloud or local engine**: no GPU? Switch to cloud Seedance for per-shot or batch MP4s, with a cost preview and duplicate-billing guard. Have a local GPU (8GB+ VRAM recommended, tested on RTX 4060 8GB)? Run MiniMax H3 Ref2VA in local ComfyUI for lip-synced audio and video in one pass.
 - 🔑 **BYOK, zero lock-in**: official APIs, any OpenAI-compatible gateway, vLLM, Ollama, local ComfyUI. Since v2.1.0 cloud video can use its own provider and key.
 - 🧩 **Plugs into shuohao-skills**: import the `novel-storyboard` H3 export pack and carry on from there.
 
