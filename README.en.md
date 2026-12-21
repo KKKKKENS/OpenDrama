@@ -5,7 +5,7 @@
 ### The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents
 
 [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-3b6fd6)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v2.1.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0)
+[![Release](https://img.shields.io/badge/release-v2.2.0-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Web](https://img.shields.io/badge/web_app-drama.thexingqiaoai.com-d9822b)](https://drama.thexingqiaoai.com)
 
@@ -22,8 +22,8 @@
 </td>
 <td align="center" width="33%">
 <h3>💻 Windows desktop</h3>
-<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.1.0/OpenDrama-Desktop-2.1.0-win-portable.exe"><b>Download v2.1.0 .exe →</b></a><br>
-<sub>Single-file portable · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0">release notes</a></sub>
+<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.0/OpenDrama-Desktop-2.2.0-win-portable.exe"><b>Download v2.2.0 .exe →</b></a><br>
+<sub>Single-file portable · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0">release notes</a></sub>
 </td>
 <td align="center" width="33%">
 <h3>🎬 Demo episode</h3>
@@ -58,6 +58,15 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 
 </details>
 
+## 🆕 v2.2.0: Dual-Engine Studio
+
+- **MiniMax H3 Ref2VA on an 8GB GPU** (tested on RTX 4060 8GB): int8 hybrid H3 + int8 Qwen3-VL text encoder + fp32 audio VAE with low-VRAM attention / feed-forward chunking. Picture and native lip-synced audio in one pass, no external TTS.
+- **Qwen-Image 2.1 multi-reference consistency**: 3–4 character, prop and set references per shot keep faces and locations stable across shots and episodes.
+- **Unattended episodes**: per-shot checkpoint resume, one silent ComfyUI restart-and-retry on technical failures, per-episode cache cleanup; local CPU faster-whisper subtitle timing, 2-pass loudness normalization with BGM ducking, and two masters (CN publishable + RawH3 bare cut).
+- **New template**: the standalone runner in [`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) and the [8GB H3 guide](docs/h3-ref2va-8gb-guide.md). The H3 JSON exported in web step 4 now carries a `local_h3_ref2va` block the runner reads as is.
+- **Cloud Seedance cost preview and paid-retry guard**: per-shot and batch CNY estimates when the video endpoint is Xingqiao; a new paid render after a stop needs confirmation, and double or overlapping submits are blocked.
+- Web workbench [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) and the Windows portable app [v2.2.0](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0) updated together; still source-available and free for non-commercial use under PolyForm Noncommercial 1.0.0.
+
 ## ✨ Highlights
 
 - 🧵 **Three lanes in parallel**: prep, render and edit run side by side; the GPU never waits for an agent.
@@ -65,7 +74,7 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 - 🔋 **Out of quota is not a failure**: each role has an ordered list of agents (Claude Code, Codex, Gemini CLI, …); one runs out, the next takes over.
 - 🔍 **Machine checks before rendering**: reference pictures, `<Picture N>` order, Chinese outside dialogue, anonymous people on screens. Fail = no GPU spent.
 - 🛡️ **The gate reviews the final cut only, and never passes by default**: one frame per second plus local speech recognition for agents that cannot watch video; no verdict counts as hold.
-- ☁️ **Cloud or local engine**: no GPU? Switch to cloud Seedance for per-shot or batch MP4s. Have one? Switch back to local ComfyUI.
+- ☁️ **Cloud or local engine**: no GPU? Switch to cloud Seedance for per-shot or batch MP4s, with a cost preview and duplicate-billing guard. Have an 8GB card? Run MiniMax H3 Ref2VA in local ComfyUI for lip-synced audio and video in one pass.
 - 🔑 **BYOK, zero lock-in**: official APIs, any OpenAI-compatible gateway, vLLM, Ollama, local ComfyUI. Since v2.1.0 cloud video can use its own provider and key.
 - 🧩 **Plugs into shuohao-skills**: import the `novel-storyboard` H3 export pack and carry on from there.
 
@@ -92,7 +101,7 @@ Open **[drama.thexingqiaoai.com](https://drama.thexingqiaoai.com)**, enter your 
 
 ### Option 2: Windows desktop
 
-Download **[OpenDrama-Desktop-2.1.0-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.1.0/OpenDrama-Desktop-2.1.0-win-portable.exe)** (106.8 MB, single-file portable) and double-click it.
+Download **[OpenDrama-Desktop-2.2.0-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.0/OpenDrama-Desktop-2.2.0-win-portable.exe)** (106.8 MB, single-file portable) and double-click it.
 
 > [!NOTE]
 > This portable `.exe` is unsigned. On first launch Windows SmartScreen may prompt: click **More info → Run anyway**.
@@ -240,7 +249,7 @@ OPENDRAMA_API_BASE_URL=https://thexingqiaoai.com/v1
 OPENDRAMA_API_KEY=<your-api-key>
 ```
 
-**v2.1.0: a separate provider for cloud video.** The "Cloud Video Model (Seedance)" block in BYOK settings has three modes: "Follow settings above" (default; existing configs keep working), "Xingqiao AI" (another vendor for text, Xingqiao for video), and "Custom" (your own video base URL and video API key). The video key is stored only in local storage; in "Xingqiao AI" mode the shared key is reused only when the text provider is also Xingqiao, so another vendor's key is never sent to Xingqiao. See the [v2.1.0 release notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.1.0).
+**v2.1.0: a separate provider for cloud video.** The "Cloud Video Model (Seedance)" block in BYOK settings has three modes: "Follow settings above" (default; existing configs keep working), "Xingqiao AI" (another vendor for text, Xingqiao for video), and "Custom" (your own video base URL and video API key). The video key is stored only in local storage; in "Xingqiao AI" mode the shared key is reused only when the text provider is also Xingqiao, so another vendor's key is never sent to Xingqiao. See the [v2.1.0 release notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0).
 
 **Models available on Xingqiao AI:**
 

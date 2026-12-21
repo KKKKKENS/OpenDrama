@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy to config.json and fill in your own paths. Leave comfy_python/comfy_main empty if you start ComfyUI yourself; the runner then never starts, stops or restarts it.",
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_python": "",
+  "comfy_main": "",
+  "comfy_args": ["--listen", "127.0.0.1", "--port", "8188", "--disable-auto-launch"],
+  "comfy_output_dir": "<ComfyUI>/output",
+  "comfy_input_dir": "<ComfyUI>/input",
+  "comfy_temp_dir": "<ComfyUI>/temp",
+  "out_root": "./h3_render",
+  "bgm_path": "",
+  "whisper_model": "",
+  "subtitle_font": "Microsoft YaHei",
+  "target_lufs": -12.5,
+  "bgm_base_db": -24.0,
+  "bgm_lift_db": -18.0,
+  "output_width": 1080,
+  "output_height": 1920,
+  "shot_timeout_s": 2400,
+  "h3_params": {
+    "width": 768,
+    "height": 1376,
+    "length": 141,
+    "frame_rate": 24,
+    "steps": 12,
+    "transition_step": 6,
+    "lowres_scale": 0.6,
+    "attention_head_chunks": 2,
+    "ff_chunks": 2,
+    "sparse_attention": true,
+    "loras": []
+  }
+}

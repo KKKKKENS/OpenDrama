@@ -1,0 +1,37 @@
+{
+  "episode_id": "EP01",
+  "title": "雨夜便利店 · 第 1 集",
+  "ref_paths": {
+    "lin_xia": "refs/lin_xia_full.png",
+    "zhou_xu": "refs/zhou_xu_full.png",
+    "lottery_ticket": "refs/prop_lottery_ticket.png",
+    "store": "refs/env_convenience_store_night.png"
+  },
+  "shots": [
+    {
+      "shot_id": "S01",
+      "seed": 20261201,
+      "frames": 141,
+      "refs": ["lin_xia", "store"],
+      "h3_prompt": "<Picture 1> is Lin Xia, the night-shift clerk. <Picture 2> is the convenience store at 2 a.m. Medium shot, rain streaking down the front glass. Lin Xia restocks the oden pot with tongs, alone, unhurried. At 4.5 seconds the door chime rings; her hand stops mid-air before her head turns. Heavy rain on glass, fridge hum, simmering broth. No music.",
+      "canonical_cn_subtitle": []
+    },
+    {
+      "shot_id": "S02",
+      "seed": 20261202,
+      "frames": 141,
+      "refs": ["zhou_xu", "lin_xia", "lottery_ticket", "store"],
+      "h3_prompt": "<Picture 1> is Zhou Xu, soaked office worker. <Picture 2> is Lin Xia. <Picture 3> is the crumpled lottery ticket. <Picture 4> is the store. Zhou Xu slaps the ticket on the counter, breathing hard, and says in Mandarin with natural lip-sync: <d>帮我查一下，这张中没中。</d> Lin Xia looks at the ticket, not at him. Rain, door closing, his breathing.",
+      "canonical_cn_subtitle": ["帮我查一下", "这张中没中"]
+    },
+    {
+      "shot_id": "S03",
+      "seed": 20261203,
+      "frames": 141,
+      "refs": ["lin_xia", "zhou_xu", "store"],
+      "bgm_lift": true,
+      "h3_prompt": "<Picture 1> is Lin Xia. <Picture 2> is Zhou Xu. <Picture 3> is the store. Close-up on Lin Xia: the scanner dings, she freezes, looks up slowly and says quietly in Mandarin with natural lip-sync: <d>你先坐下。</d> Scanner ding, fridge hum, a held breath.",
+      "canonical_cn_subtitle": ["你先坐下"]
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "name": "opendrama",
-  "version": "0.1.0",
+  "version": "2.2.0",
   "description": "Unattended AI short-drama pipeline for coding agents: prompts → ComfyUI clips → agent edit → final gate → publishable episodes.",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
   "bin": { "opendrama": "pipeline/opendrama.mjs" },
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node test/selftest.mjs && node test/render.test.mjs && node test/edit.test.mjs",
+    "test": "node test/selftest.mjs && node test/render.test.mjs && node test/edit.test.mjs && node test/h3-template.test.mjs",
     "studio": "npm --prefix studio run dev",
     "studio:install": "npm --prefix studio install",
     "studio:build": "npm --prefix studio run build"

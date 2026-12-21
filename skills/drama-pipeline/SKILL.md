@@ -40,6 +40,22 @@ Logs: `<root>/pipeline.log` (everything) and per episode `episodes/epNNN/` (`pre
 | Re-edit after fixing by hand | delete `review/gate-failed.md`, then `opendrama edit 1` |
 | Review any video | `opendrama gate cut.mp4 script.md --next "…"` |
 
+## Local 8GB MiniMax H3 Ref2VA runner (standalone)
+
+For a single 8GB card (tested on an RTX 4060 8GB) there is also a standalone Python runner in
+`templates/h3-ref2va-8gb/` that renders a whole episode with MiniMax H3 Ref2VA (picture + native lip-synced audio
+in one pass) and finishes it on the CPU (Whisper subtitle timing, 2-pass loudnorm, BGM ducking, CN + RawH3 masters).
+It reads its own episode JSON or the H3 JSON exported from OpenDrama Studio step 4. Guide:
+`docs/h3-ref2va-8gb-guide.md`.
+
+| Job | Command |
+|---|---|
+| Check workflows without touching ComfyUI/GPU | `python templates/h3-ref2va-8gb/run_h3_ref2va.py --config config.json --episode ep.json --dry-run` |
+| Render + finish an episode | `python templates/h3-ref2va-8gb/run_h3_ref2va.py --config config.json --episode ep.json` |
+| Rebuild masters from existing clips | add `--post-only` |
+
+Do not start a second render while another job owns the GPU; the runner submits to whatever ComfyUI is at `comfy_url`.
+
 ## When something is stuck
 
 - **Prep failed three times**: read the last lines of `pipeline.log`; the check messages say exactly what is wrong
