@@ -1,0 +1,12 @@
+subject_definitions:
+<Subject 1> is Zhou Xu, the soaked office worker, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is Lin Xia, the night-shift clerk, defined by <Picture 3> (full body).
+<Subject 3> is the convenience store, defined by <Picture 4> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Medium two-shot across the counter in <Subject 3>. <Subject 1> stands screen-left and leans in over the counter, rainwater dripping from his hair onto the counter top; <Subject 2> stands screen-right, the ticket still in her hands, not moving.
+<Subject 1> says: <d>三年前那碗关东煮，是你替我付的。</d>
+[Shot 2] At 00:04.500 Close-up on <Subject 2>: she does not answer; her eyes go to the oden pot, then back to him. Hold in silence.
+
+overall_soundscape:
+Rain, a drip landing on the counter, the oden pot simmering. One male voice, quiet and certain. No music.

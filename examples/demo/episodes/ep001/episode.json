@@ -1,10 +1,12 @@
 {
   "ep": 1,
-  "next": "她的名字在彩票背面",
+  "next": "一碗关东煮的利息",
   "segments": [
-    { "id": "S1-01", "seconds": 5, "chars": ["L", "S"], "desc": "Rain at 2 a.m.; Lin Xia restocks the oden pot alone; the door chime rings.", "prompt": "prompts/S1-01.txt" },
-    { "id": "S1-02", "seconds": 6, "chars": ["Z", "L", "S"], "faces": ["Z"], "desc": "Zhou Xu, soaked, slaps a crumpled lottery ticket on the counter and asks.", "prompt": "prompts/S1-02.txt" },
-    { "id": "S1-03", "seconds": 6, "chars": ["L", "Z", "S"], "faces": ["L"], "desc": "The scanner dings; Lin Xia freezes, looks up, tells him to sit down.", "prompt": "prompts/S1-03.txt" },
-    { "id": "S1-04", "seconds": 5, "chars": ["Z", "S"], "desc": "Zhou Xu does not sit; he smiles: he came for her.", "prompt": "prompts/S1-04.txt" }
+    { "id": "S1-01", "seconds": 6, "chars": ["L", "S"], "desc": "Rain at 2 a.m.; Lin Xia restocks the oden pot alone; the door chime rings.", "prompt": "prompts/S1-01.txt" },
+    { "id": "S1-02", "seconds": 7, "chars": ["Z", "L", "S"], "faces": ["Z"], "desc": "Zhou Xu, soaked, slaps a crumpled lottery ticket on the counter and asks.", "prompt": "prompts/S1-02.txt" },
+    { "id": "S1-03", "seconds": 7, "chars": ["L", "Z", "S"], "faces": ["L"], "desc": "The scanner dings; Lin Xia freezes, looks up, tells him to sit down.", "prompt": "prompts/S1-03.txt" },
+    { "id": "S1-04", "seconds": 6, "chars": ["Z", "S"], "desc": "Zhou Xu does not sit; he smiles: he came for her.", "prompt": "prompts/S1-04.txt" },
+    { "id": "S1-05", "seconds": 7, "chars": ["L", "S"], "desc": "Lin Xia steps back and turns the ticket over: her own name is written on the back.", "prompt": "prompts/S1-05.txt" },
+    { "id": "S1-06", "seconds": 7, "chars": ["Z", "L", "S"], "faces": ["Z"], "desc": "Zhou Xu leans in: three years ago she paid for his bowl of oden.", "prompt": "prompts/S1-06.txt" }
   ]
 }

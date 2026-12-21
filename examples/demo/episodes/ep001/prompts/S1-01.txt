@@ -3,7 +3,7 @@ subject_definitions:
 <Subject 2> is the convenience store, defined by <Picture 3> (the location).
 
 detailed_description:
-[Shot 1] At 00:00.000 Medium shot inside <Subject 2> at 2 a.m., rain streaking down the front glass. <Subject 1> stands screen-right at the oden pot, restocking it with tongs, alone, unhurried. Her eyes stay on the pot. At 00:04.000 the door chime rings; her hand stops mid-air before her head turns toward the door. No human voice.
+[Shot 1] At 00:00.000 Medium shot inside <Subject 2> at 2 a.m., rain streaking down the front glass. <Subject 1> stands screen-right at the oden pot, restocking it with tongs, alone, unhurried. Her eyes stay on the pot. At 00:04.500 the door chime rings; her hand stops mid-air before her head turns toward the door. No human voice.
 
 overall_soundscape:
 Heavy rain on glass, the low hum of fridges, simmering broth, a bright door chime at the end. No music.

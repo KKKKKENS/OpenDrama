@@ -127,7 +127,7 @@ t('agent chain: out-of-quota agent hands over to the next', () => {
 t('edit prompt names the skill, notes and next title', () => {
   writeFileSync(ep.json, readFileSync(join(ROOT, 'examples', 'demo', 'episodes', 'ep001', 'episode.json'), 'utf8'));
   const p = editPrompt(cfg, ep);
-  ok(p.includes('drama-edit') && p.includes('她的名字在彩票背面') && p.includes('notes.txt') && !/\{\w+\}/.test(p), p);
+  ok(p.includes('drama-edit') && p.includes('一碗关东煮的利息') && p.includes('notes.txt') && !/\{\w+\}/.test(p), p);
 });
 
 t('episode stage', () => eq(ep.stage(), 'prepared'));

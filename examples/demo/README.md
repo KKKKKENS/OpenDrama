@@ -1,6 +1,6 @@
 # Demo project
 
-A four-segment original episode, only to show the formats. The story and characters are made up for this example.
+A six-segment original episode (about 40 seconds), only to show the formats. The story and characters are made up for this example.
 
 ```bash
 node ../../pipeline/opendrama.mjs check 1

@@ -1,0 +1,12 @@
+subject_definitions:
+<Subject 1> is Lin Xia, the night-shift clerk, defined by <Picture 1> (front face) and <Picture 2> (full body).
+<Subject 2> is the convenience store, defined by <Picture 3> (the location).
+
+detailed_description:
+[Shot 1] At 00:00.000 Medium close-up on <Subject 1> behind the counter of <Subject 2>. She takes half a step back from the man off-screen left, the crumpled lottery ticket in both hands.
+[Shot 2] At 00:02.500 Insert close-up: her fingers turn the ticket over. Two short handwritten strokes in blue ballpoint ink on the back, slightly smudged by rain, not readable as text.
+[Shot 3] At 00:04.500 Close-up on <Subject 1>, her eyes lifting from the ticket, disbelief held back, voice low.
+<Subject 1> says: <d>这是……我的名字？</d>
+
+overall_soundscape:
+Rain on glass, the paper crinkling, fridge hum. One female voice, almost a whisper. No music.

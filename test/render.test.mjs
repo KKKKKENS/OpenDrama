@@ -50,13 +50,13 @@ try {
   await renderEpisode(cfg, ep, () => {});
   check(ep.missing().length === 0, 'every segment rendered');
   check(readFileSync(ep.clip('S1-03'), 'utf8') === 'already rendered', 'existing clip is not re-rendered');
-  check(seen.prompts.length === 3, `3 submissions, got ${seen.prompts.length}`);
+  check(seen.prompts.length === 5, `5 submissions, got ${seen.prompts.length}`);
   const g2 = seen.prompts[1]; // S1-02: Z face, Z full, L full, place
   check(g2[18].inputs.image.includes('face-front'), 'picture 1 is the face');
   check(Object.keys(g2[199].inputs).filter((k) => k.startsWith('ref_images')).length === 3, 'three extra pictures wired');
   check(g2[199].inputs.model === 'h3.safetensors', 'model path remapped to the local file name');
   check(g2[253].inputs.prompt.includes('帮我查一下'), 'prompt injected');
-  check(g2[55].inputs.value === 6, 'seconds injected');
+  check(g2[55].inputs.value === 7, 'seconds injected');
   check(!existsSync(join(proj, '.render.lock')), 'render lock released');
 } catch (e) { errs.push(e.stack); }
 server.close();
