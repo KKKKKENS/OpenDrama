@@ -5,7 +5,7 @@
 ### The second half of an AI short drama: from video prompts to a publishable episode, run unattended by coding agents
 
 [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-3b6fd6)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v2.2.2-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2)
+[![Release](https://img.shields.io/badge/release-v2.2.3-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.3)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Web](https://img.shields.io/badge/web_app-drama.thexingqiaoai.com-d9822b)](https://drama.thexingqiaoai.com)
 
@@ -22,8 +22,8 @@
 </td>
 <td align="center" width="33%">
 <h3>💻 Windows desktop</h3>
-<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.2/OpenDrama-Desktop-2.2.2-win-portable.exe"><b>Download v2.2.2 .exe →</b></a><br>
-<sub>Single-file portable · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2">release notes</a></sub>
+<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.3/OpenDrama-Desktop-2.2.3-win-portable.exe"><b>Download v2.2.3 .exe →</b></a><br>
+<sub>Single-file portable · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.3">release notes</a></sub>
 </td>
 <td align="center" width="33%">
 <h3>🎬 Demo episode</h3>
@@ -58,7 +58,7 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 
 </details>
 
-**v2.2.2 is a fix release:** scripts with many shots no longer time out halfway; Xingqiao now draws with Seedream 5.0 Flash by default, so its portraits can become videos; a regenerated image shows up on the card right away. [v2.2.2 notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2) · [v2.2.1 notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1)
+**v2.2.3:** Seedream images no longer carry an "AI generated" watermark. When you post AI content, whether it needs a label is up to you as the publisher, under each platform's rules. [v2.2.3 notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.3) · [v2.2.2 notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2) · [v2.2.1 notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1)
 
 ## 🆕 v2.2.0: Dual-Engine Studio
 
@@ -67,7 +67,7 @@ Single **RTX 4060 8 GB**, **~60 min total**: 5× `Qwen-Image 2.1` character/set 
 - **Unattended episodes**: per-shot checkpoint resume, one silent ComfyUI restart-and-retry on technical failures, per-episode cache cleanup; local CPU faster-whisper subtitle timing, 2-pass loudness normalization with BGM ducking, and two masters (CN publishable + RawH3 bare cut).
 - **New template**: the standalone runner in [`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) and the [local GPU H3 guide (8GB+ VRAM recommended)](docs/h3-ref2va-8gb-guide.md). The H3 JSON exported in web step 4 now carries a `local_h3_ref2va` block the runner reads as is.
 - **Cloud Seedance cost preview and paid-retry guard**: per-shot and batch CNY estimates when the video endpoint is Xingqiao; a new paid render after a stop needs confirmation, and double or overlapping submits are blocked.
-- Web workbench [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) and the Windows portable app [v2.2.2](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2) updated together; still source-available and free for non-commercial use under PolyForm Noncommercial 1.0.0.
+- Web workbench [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) and the Windows portable app [v2.2.3](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.3) updated together; still source-available and free for non-commercial use under PolyForm Noncommercial 1.0.0.
 
 ## ✨ Highlights
 
@@ -103,7 +103,7 @@ Open **[drama.thexingqiaoai.com](https://drama.thexingqiaoai.com)**, enter your 
 
 ### Option 2: Windows desktop
 
-Download **[OpenDrama-Desktop-2.2.2-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.2/OpenDrama-Desktop-2.2.2-win-portable.exe)** (106.8 MB, single-file portable) and double-click it.
+Download **[OpenDrama-Desktop-2.2.3-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.3/OpenDrama-Desktop-2.2.3-win-portable.exe)** (106.8 MB, single-file portable) and double-click it.
 
 > [!NOTE]
 > This portable `.exe` is unsigned. On first launch Windows SmartScreen may prompt: click **More info → Run anyway**.

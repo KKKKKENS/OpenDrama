@@ -1,6 +1,6 @@
 {
   "name": "opendrama",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "Unattended AI short-drama pipeline for coding agents: prompts → ComfyUI clips → agent edit → final gate → publishable episodes.",
   "type": "module",
   "license": "PolyForm-Noncommercial-1.0.0",
