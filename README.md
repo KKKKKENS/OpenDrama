@@ -5,7 +5,7 @@
 ### AI 短剧的后半程：从视频提示词到能上传的成片，交给 coding agent 无人值守地跑完
 
 [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-3b6fd6)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v2.2.1-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1)
+[![Release](https://img.shields.io/badge/release-v2.2.2-2f9e6b)](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2)
 [![Node](https://img.shields.io/badge/node-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Web](https://img.shields.io/badge/在线网页版-drama.thexingqiaoai.com-d9822b)](https://drama.thexingqiaoai.com)
 
@@ -22,8 +22,8 @@
 </td>
 <td align="center" width="33%">
 <h3>💻 Windows 桌面版</h3>
-<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.1/OpenDrama-Desktop-2.2.1-win-portable.exe"><b>下载 v2.2.1 .exe →</b></a><br>
-<sub>单文件免安装 · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1">发布说明</a></sub>
+<a href="https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.2/OpenDrama-Desktop-2.2.2-win-portable.exe"><b>下载 v2.2.2 .exe →</b></a><br>
+<sub>单文件免安装 · 106.8 MB · <a href="https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2">发布说明</a></sub>
 </td>
 <td align="center" width="33%">
 <h3>🎬 成片演示</h3>
@@ -58,7 +58,7 @@
 
 </details>
 
-**v2.2.1 修复版：** 刷新后接着查原来的视频任务，不用重新付费；Seedance 2.5 带图出视频不再因为比例失败；每家服务商各存一份密钥；分镜图刷新后还在。[完整更新说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1)
+**v2.2.2 修复版：** 镜头多的剧本不再写到一半超时；星桥默认出图换成 Seedream 5.0 Flash，画出来的人像可以接着出视频；重新出图后卡片马上显示新图。[v2.2.2 更新说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2) · [v2.2.1 更新说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1)
 
 ## 🆕 v2.2.0：双引擎制片台
 
@@ -67,7 +67,7 @@
 - **整集无人值守**：逐镜断点续跑、技术故障静默重启 ComfyUI 重试一次、每集自动清缓存；本地 CPU faster-whisper 对齐中文字幕，两遍响度标准化 + BGM 闪避，输出 CN 发布版 + RawH3 裸拼二剪版。
 - **新模板**：[`templates/h3-ref2va-8gb/`](templates/h3-ref2va-8gb/) 独立运行器 + [本地显卡 H3 教程（推荐 8GB+ 显存）](docs/h3-ref2va-8gb-guide.zh.md)；网页版步骤 4 导出的 H3 JSON 自带 `local_h3_ref2va` 段，可直接喂给它。
 - **云端 Seedance 费用预估与防重复扣费**：视频接口是星桥时先显示每镜和整批的人民币预估；停止等待后重新提交要二次确认，连点和批量 / 单镜重叠提交会被拦下。
-- 网页版 [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) 与 Windows 便携版 [v2.2.1](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.1) 同步更新；继续按 PolyForm Noncommercial 1.0.0 源码公开、非商用免费。
+- 网页版 [drama.thexingqiaoai.com](https://drama.thexingqiaoai.com) 与 Windows 便携版 [v2.2.2](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.2) 同步更新；继续按 PolyForm Noncommercial 1.0.0 源码公开、非商用免费。
 
 ## ✨ 功能亮点
 
@@ -103,7 +103,7 @@
 
 ### 方式二：Windows 桌面版
 
-下载 **[OpenDrama-Desktop-2.2.1-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.1/OpenDrama-Desktop-2.2.1-win-portable.exe)**（106.8 MB，单文件免安装），双击运行。
+下载 **[OpenDrama-Desktop-2.2.2-win-portable.exe](https://github.com/KKKKKENS/OpenDrama/releases/download/v2.2.2/OpenDrama-Desktop-2.2.2-win-portable.exe)**（106.8 MB，单文件免安装），双击运行。
 
 > [!NOTE]
 > 当前构建暂未进行代码签名，首次运行若弹出 Windows SmartScreen，点 **「更多信息（More info）」→「仍要运行（Run anyway）」** 即可。
