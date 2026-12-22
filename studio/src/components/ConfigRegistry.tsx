@@ -45,8 +45,8 @@ export function ConfigRegistry({ config, cast, skills, templates, liveSynced }: 
           <p className="page-head__sub">
             {liveSynced ? '实时读取' : '静态快照读取'}仓库 <span className="mono">config.example.json</span>、
             <span className="mono">cast.json</span>、<span className="mono">skills/</span> 与{' '}
-            <span className="mono">templates/</span>；支持 BYOK 与可选星桥 AI 中转快速生成本地{' '}
-            <span className="mono">.env</span>。
+            <span className="mono">templates/</span>；支持为 BYOK 与可选星桥 AI 中转生成{' '}
+            <span className="mono">opendrama.config.json</span> 片段。
           </p>
         </div>
         <div className="page-head__controls">

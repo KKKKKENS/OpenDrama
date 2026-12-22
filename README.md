@@ -233,13 +233,17 @@ OpenDrama 完全支持 **BYOK（自带密钥）** 与纯本地工作流，不绑
 
 - **官方直连**：OpenAI、Anthropic、Google Gemini 均可通过各自官方 CLI 或环境变量接入。
 - **自定义端点 / 本地模型**：支持任意 OpenAI 兼容网关、vLLM、Ollama 及本地 ComfyUI。
-- **可选一站式聚合中转（星桥 AI）**：如果你不想分别维护多家海外账号，或家里没有本地显卡，也可以选用作者维护的聚合 API 中转 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com/)**，一个 Key 即可按 OpenAI 兼容协议调用 GPT / Claude / Gemini / DeepSeek 以及原生 **Seedance** 云端视频与 **Seedream** 云端生图模型（完全可选、零锁定，也可在 Studio 的「配置与技能」页一键生成本地 `.env`）：
+- **可选一站式聚合中转（星桥 AI）**：如果你不想分别维护多家海外账号，或家里没有本地显卡，也可以选用作者维护的聚合 API 中转 **[星桥 AI（thexingqiaoai.com）](https://thexingqiaoai.com/)**，一个 Key 即可按 OpenAI 兼容协议调用 GPT / Claude / Gemini / DeepSeek 以及原生 **Seedance** 云端视频与 **Seedream** 云端生图模型（完全可选、零锁定，也可在 Studio 的「配置与技能」页生成）。流水线启动 agent 时会带上 `opendrama.config.json` 里的 `env`（该文件已被 .gitignore 忽略，切勿提交密钥），例如给 Claude Code 用：
 
-```bash
-# 可选：写入你本地项目目录的 .env（已被 .gitignore 忽略，切勿提交密钥）
-OPENDRAMA_API_BASE_URL=https://thexingqiaoai.com/v1
-OPENDRAMA_API_KEY=<your-api-key>
+```json
+{ "agents": { "claude": { "env": {
+  "ANTHROPIC_BASE_URL": "https://api.thexingqiaoai.com",
+  "ANTHROPIC_AUTH_TOKEN": "<your-api-key>",
+  "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+} } } }
 ```
+
+`env` 要加进你配置里已有的同名 agent。`ANTHROPIC_BASE_URL` 末尾不带 `/v1`，流水线也不读取 `.env` 文件。
 
 **v2.1.0：云端视频可单独选服务商。** BYOK 设置里的「云端视频模型 (Seedance)」有三种用法：「跟随上面的设置」（默认，老配置不用改）、「星桥 AI」（文本用别家，视频单独走星桥）、「自定义」（自己填视频 Base URL 和视频 API Key）。视频 Key 只存在本机 localStorage；只有上方也选星桥时才会复用上方 Key，别家的 Key 不会发到星桥。详见 [v2.1.0 发布说明](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0)。
 

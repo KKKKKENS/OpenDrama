@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
+import { formatSettings, providerSettings } from '../utils/providerEnv.mjs';
 import { Check, Copy, ExternalLink, Eye, EyeOff, KeyRound, ShieldAlert, Terminal } from 'lucide-react';
 
 type ProviderId = 'openai' | 'anthropic' | 'gemini' | 'xingqiao' | 'custom' | 'local';
-type SnippetFormat = 'dotenv' | 'bash' | 'powershell';
+type SnippetFormat = 'config' | 'bash' | 'powershell';
 
 interface ProviderPreset {
   id: ProviderId;
@@ -11,8 +12,6 @@ interface ProviderPreset {
   subtitle: string;
   baseUrl: string;
   defaultModel: string;
-  mirrorEnvKey?: string;
-  mirrorBaseUrlEnv?: string;
   needsApiKey: boolean;
   isRelay?: boolean;
   docsUrl?: string;
@@ -20,6 +19,11 @@ interface ProviderPreset {
   note: string;
 }
 
+// Model names checked on 2026-12-22 against the public lists:
+// OpenAI https://developers.openai.com/api/docs/models
+// Anthropic https://platform.claude.com/docs/en/about-claude/models/overview
+// Google https://ai.google.dev/gemini-api/docs/models
+// Xingqiao https://thexingqiaoai.com/api/pricing
 const PROVIDER_PRESETS: ProviderPreset[] = [
   {
     id: 'openai',
@@ -27,49 +31,42 @@ const PROVIDER_PRESETS: ProviderPreset[] = [
     badge: '官方 BYOK',
     subtitle: 'GPT / Codex 官方直连',
     baseUrl: 'https://api.openai.com/v1',
-    defaultModel: 'gpt-4.1',
-    mirrorEnvKey: 'OPENAI_API_KEY',
-    mirrorBaseUrlEnv: 'OPENAI_BASE_URL',
+    defaultModel: 'gpt-6.2-sol',
     needsApiKey: true,
-    note: '使用 OpenAI 官方端点直连；支持 Codex CLI 及标准 OpenAI SDK 环境变量。',
+    note: '给 Codex 用（codex exec 读取 CODEX_API_KEY）。模型在 ~/.codex/config.toml 里设置。',
   },
   {
     id: 'anthropic',
     name: 'Anthropic',
     badge: '官方 BYOK',
     subtitle: 'Claude 官方直连',
-    baseUrl: 'https://api.anthropic.com/v1',
-    defaultModel: 'claude-sonnet-4-5',
-    mirrorEnvKey: 'ANTHROPIC_API_KEY',
-    mirrorBaseUrlEnv: 'ANTHROPIC_BASE_URL',
+    baseUrl: 'https://api.anthropic.com',
+    defaultModel: 'claude-opus-5-6',
     needsApiKey: true,
-    note: '使用 Anthropic 官方端点直连；适合 Claude Code 承担 prep / edit 角色。',
+    note: '给 Claude Code 用，适合承担 prep / edit 角色。填了 Key 会按 API 计费，不再走 Claude 订阅。模型由 opendrama.config.json 里的 --model 决定。',
   },
   {
     id: 'gemini',
     name: 'Google Gemini',
     badge: '官方 BYOK',
     subtitle: '原生看视频终审直连',
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    defaultModel: 'gemini-2.5-pro',
-    mirrorEnvKey: 'GEMINI_API_KEY',
+    baseUrl: 'https://generativelanguage.googleapis.com',
+    defaultModel: 'gemini-4-carbon',
     needsApiKey: true,
-    note: 'Google 官方 OpenAI 兼容入口；Gemini CLI 支持直看 720p 成片执行 final-gate。',
+    note: '给 Gemini CLI 用，支持直看 720p 成片执行 final-gate。',
   },
   {
     id: 'xingqiao',
     name: '星桥 AI',
     badge: '可选中转',
     subtitle: '1 Key 聚合 GPT/Claude/Gemini/DeepSeek',
-    baseUrl: 'https://thexingqiaoai.com/v1',
-    defaultModel: 'claude-sonnet-4-5',
-    mirrorEnvKey: 'OPENAI_API_KEY',
-    mirrorBaseUrlEnv: 'OPENAI_BASE_URL',
+    baseUrl: 'https://api.thexingqiaoai.com',
+    defaultModel: 'claude-opus-5-5',
     needsApiKey: true,
     isRelay: true,
-    docsUrl: 'https://thexingqiaoai.com/',
-    docsLabel: 'thexingqiaoai.com',
-    note: '作者维护的可选聚合中转服务：一个 Key 即可按 OpenAI 兼容协议调用 GPT、Claude、Gemini 与 DeepSeek；随时可切换任意官方 API 或本地模型，零锁定。',
+    docsUrl: 'https://thexingqiaoai.com/docs/',
+    docsLabel: 'thexingqiaoai.com/docs',
+    note: '作者维护的可选聚合中转服务：一个 Key 给 Claude Code 和 Gemini CLI 用。Codex 要在 ~/.codex/config.toml 里加服务商，写法见星桥文档。随时可切换任意官方 API 或本地模型，零锁定。',
   },
   {
     id: 'custom',
@@ -77,21 +74,19 @@ const PROVIDER_PRESETS: ProviderPreset[] = [
     badge: 'OpenAI 兼容',
     subtitle: '自建网关 / OpenRouter / vLLM',
     baseUrl: 'https://your-gateway.example/v1',
-    defaultModel: 'deepseek-chat',
-    mirrorEnvKey: 'OPENAI_API_KEY',
-    mirrorBaseUrlEnv: 'OPENAI_BASE_URL',
+    defaultModel: 'deepseek-flash',
     needsApiKey: true,
-    note: '填写任意 OpenAI-compatible 网关、企业代理或自部署 vLLM / LiteLLM 端点。',
+    note: '只给你自己用 OpenAI SDK 写的脚本用，请选 Bash 或 PowerShell。流水线里的 Codex 不读这两个变量，要在 ~/.codex/config.toml 里加服务商。',
   },
   {
     id: 'local',
     name: '本地 ComfyUI',
     badge: '纯本地 / 离线',
-    subtitle: '本机渲染 + Ollama 免云端 Key',
+    subtitle: '本机渲染，无需云端 Key',
     baseUrl: 'http://127.0.0.1:11434/v1',
     defaultModel: 'qwen2.5:14b',
     needsApiKey: false,
-    note: '纯本地模式：视频渲染走本机 ComfyUI，文本模型可选接 Ollama/LM Studio，无需云端 API Key。',
+    note: '视频渲染走本机 ComfyUI，地址写在 opendrama.config.json 的 render.url。流水线目前不会调用 Ollama 等本地文字模型。',
   },
 ];
 
@@ -101,12 +96,12 @@ interface ApiProviderPanelProps {
 
 export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
   const [presetId, setPresetId] = useState<ProviderId>('xingqiao');
-  const [baseUrl, setBaseUrl] = useState<string>('https://thexingqiaoai.com/v1');
+  const [baseUrl, setBaseUrl] = useState<string>('https://api.thexingqiaoai.com');
   const [apiKey, setApiKey] = useState<string>('');
-  const [modelName, setModelName] = useState<string>('claude-sonnet-4-5');
+  const [modelName, setModelName] = useState<string>('claude-opus-5-5');
   const [localComfyUrl, setLocalComfyUrl] = useState<string>(comfyUrl);
   const [showKey, setShowKey] = useState<boolean>(false);
-  const [format, setFormat] = useState<SnippetFormat>('dotenv');
+  const [format, setFormat] = useState<SnippetFormat>('config');
   const [copied, setCopied] = useState<boolean>(false);
 
   const activePreset = useMemo(
@@ -120,52 +115,14 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
     setModelName(preset.defaultModel);
   };
 
-  const envSnippet = useMemo(() => {
-    const cleanUrl = baseUrl.trim() || activePreset.baseUrl;
-    const keyVal = apiKey.trim() || '<your-api-key>';
-    const cleanModel = modelName.trim() || activePreset.defaultModel;
-    const cleanComfy = localComfyUrl.trim() || comfyUrl;
-
-    const pairs: Array<[string, string]> = [];
-    const headerLines: string[] = [
-      `# OpenDrama BYOK Provider: ${activePreset.name} (${activePreset.badge})`,
-      '# Keep .env local only — already ignored by .gitignore, never commit secrets',
-    ];
-
-    if (activePreset.id === 'local') {
-      pairs.push(['OPENDRAMA_COMFYUI_URL', cleanComfy]);
-      pairs.push(['OPENDRAMA_API_BASE_URL', cleanUrl]);
-      pairs.push(['OPENDRAMA_API_KEY', 'local-no-key-required']);
-      pairs.push(['OPENDRAMA_API_MODEL', cleanModel]);
-    } else {
-      pairs.push(['OPENDRAMA_API_BASE_URL', cleanUrl]);
-      pairs.push(['OPENDRAMA_API_KEY', keyVal]);
-      pairs.push(['OPENDRAMA_API_MODEL', cleanModel]);
-      if (activePreset.mirrorBaseUrlEnv) {
-        pairs.push([activePreset.mirrorBaseUrlEnv, cleanUrl]);
-      }
-      if (activePreset.mirrorEnvKey) {
-        pairs.push([activePreset.mirrorEnvKey, keyVal]);
-      }
-      pairs.push(['OPENDRAMA_COMFYUI_URL', cleanComfy]);
-    }
-
-    if (format === 'bash') {
-      return [
-        ...headerLines,
-        ...pairs.map(([k, v]) => `export ${k}="${v.replace(/"/g, '\\"')}"`),
-      ].join('\n');
-    }
-
-    if (format === 'powershell') {
-      return [
-        ...headerLines,
-        ...pairs.map(([k, v]) => `$env:${k} = "${v.replace(/"/g, '`"')}"`),
-      ].join('\n');
-    }
-
-    return [...headerLines, ...pairs.map(([k, v]) => `${k}=${v}`)].join('\n');
-  }, [activePreset, apiKey, baseUrl, comfyUrl, format, localComfyUrl, modelName]);
+  const envSnippet = useMemo(
+    () =>
+      formatSettings(
+        providerSettings(presetId, { baseUrl, apiKey, model: modelName, comfyUrl: localComfyUrl.trim() || comfyUrl }),
+        format,
+      ),
+    [apiKey, baseUrl, comfyUrl, format, localComfyUrl, modelName, presetId],
+  );
 
   const handleCopy = async () => {
     try {
@@ -194,7 +151,7 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
           title="输入仅保存在当前浏览器页面内存中，不会写入磁盘，也不会提交到 git 仓库"
         >
           <span className="status-dot" />
-          仅本地生成 .env · 零落盘密钥
+          仅在页面里生成 · 不保存密钥
         </span>
       </div>
 
@@ -228,9 +185,6 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
             <div className="field-row">
               <label className="field-row__label" htmlFor="od-api-base-url">
                 <span>接口地址</span>
-                <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-                  OPENDRAMA_API_BASE_URL
-                </span>
               </label>
               <input
                 id="od-api-base-url"
@@ -247,9 +201,6 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
               <div className="field-row">
                 <label className="field-row__label" htmlFor="od-api-key">
                   <span>API Key{activePreset.needsApiKey ? '' : '（本地模式可选）'}</span>
-                  <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-                    OPENDRAMA_API_KEY
-                  </span>
                 </label>
                 <div className="field-input-group">
                   <input
@@ -277,9 +228,6 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
               <div className="field-row">
                 <label className="field-row__label" htmlFor="od-api-model">
                   <span>{activePreset.id === 'local' ? '本地模型 / ComfyUI' : '默认模型标识'}</span>
-                  <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
-                    {activePreset.id === 'local' ? 'OPENDRAMA_COMFYUI_URL' : 'OPENDRAMA_API_MODEL'}
-                  </span>
                 </label>
                 {activePreset.id === 'local' ? (
                   <input
@@ -299,7 +247,7 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
                     style={{ minWidth: 0, width: '100%' }}
                     value={modelName}
                     onChange={(e) => setModelName(e.target.value)}
-                    placeholder="claude-sonnet-4-5"
+                    placeholder={activePreset.defaultModel}
                   />
                 )}
               </div>
@@ -313,7 +261,7 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                 <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: 'var(--ink)' }}>
                   <ShieldAlert size={14} />
-                  {activePreset.isRelay ? '透明披露 · 可选聚合中转（零锁定）' : `${activePreset.name} · 环境变量说明`}
+                  {activePreset.isRelay ? '透明披露 · 可选聚合中转（零锁定）' : `${activePreset.name} · 用法说明`}
                 </strong>
                 {activePreset.docsUrl && (
                   <a
@@ -336,13 +284,13 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
             <div className="env-card__head">
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 500 }}>
                 <Terminal size={14} style={{ color: 'var(--muted)' }} />
-                <span>环境变量片段</span>
+                <span>配置片段</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <div className="pill-group" role="tablist" aria-label="选择环境变量格式">
+                <div className="pill-group" role="tablist" aria-label="选择配置格式">
                   {(
                     [
-                      ['dotenv', '.env'],
+                      ['config', 'opendrama.config.json'],
                       ['bash', 'Bash'],
                       ['powershell', 'PowerShell'],
                     ] as const
@@ -366,14 +314,23 @@ export function ApiProviderPanel({ comfyUrl }: ApiProviderPanelProps) {
               </div>
             </div>
 
-            <pre className="env-pre" aria-label="生成的环境变量配置">
+            <pre className="env-pre" aria-label="生成的配置">
               <code>{envSnippet}</code>
             </pre>
 
             <p className="preview-hint">
-              将上述片段保存到你自己的剧集项目目录 <span className="mono">.env</span> 中；仓库根{' '}
-              <span className="mono">.gitignore</span> 已默认忽略 <span className="mono">.env</span> 与{' '}
-              <span className="mono">opendrama.config.json</span>。
+              {format === 'config' ? (
+                <>
+                  把对应的内容合并进剧集项目的 <span className="mono">opendrama.config.json</span>
+                  （<span className="mono">env</span> 加到同名 agent 里）。流水线启动 agent 时会带上它。这个文件已被{' '}
+                  <span className="mono">.gitignore</span> 忽略，里面有密钥，不要发给别人。
+                </>
+              ) : (
+                <>
+                  在同一个终端里先运行这几行，再运行 <span className="mono">opendrama</span>。流水线不读取{' '}
+                  <span className="mono">.env</span> 文件。
+                </>
+              )}
             </p>
           </div>
         </div>

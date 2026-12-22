@@ -132,7 +132,7 @@ npm run studio:install
 npm run studio
 ```
 
-Open `http://127.0.0.1:5178`. OpenDrama Studio (Experimental Preview) is a local visual production console that reads your live workspace config, `examples/demo`, skills, and real `pipeline/lib/verify.mjs` checks, while offering interactive previews of the 3-lane pipeline, final-gate rework, and BYOK `.env` generation. Actual GPU rendering and episode delivery are executed by the CLI (`opendrama run`). Only the Studio UI needs frontend dependencies; the core CLI pipeline (`pipeline/opendrama.mjs`) remains **zero-dependency Node 18+**.
+Open `http://127.0.0.1:5178`. OpenDrama Studio (Experimental Preview) is a local visual production console that reads your live workspace config, `examples/demo`, skills, and real `pipeline/lib/verify.mjs` checks, while offering interactive previews of the 3-lane pipeline, final-gate rework, and BYOK settings generation. Actual GPU rendering and episode delivery are executed by the CLI (`opendrama run`). Only the Studio UI needs frontend dependencies; the core CLI pipeline (`pipeline/opendrama.mjs`) remains **zero-dependency Node 18+**.
 
 </details>
 
@@ -241,13 +241,17 @@ OpenDrama is strictly **BYOK (Bring Your Own Key)** and local-first, with zero v
 
 - **Official providers**: connect directly to OpenAI, Anthropic, or Google Gemini via their official CLIs or API keys.
 - **Custom &amp; local endpoints**: point to any OpenAI-compatible gateway, vLLM, Ollama, or local ComfyUI setup.
-- **Optional aggregated relay (Xingqiao AI)**: if you prefer one API key across GPT, Claude, Gemini, and DeepSeek, or have no local GPU and want native **Seedance** cloud video and **Seedream** image generation, you may optionally use **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com/)**, an aggregated relay maintained by the author as an optional convenience (also available as a 1-click `.env` preset in OpenDrama Studio):
+- **Optional aggregated relay (Xingqiao AI)**: if you prefer one API key across GPT, Claude, Gemini, and DeepSeek, or have no local GPU and want native **Seedance** cloud video and **Seedream** image generation, you may optionally use **[Xingqiao AI (thexingqiaoai.com)](https://thexingqiaoai.com/)**, an aggregated relay maintained by the author as an optional convenience (OpenDrama Studio can generate the settings for you). The pipeline passes the `env` block from `opendrama.config.json` to the agents it starts (the file is ignored by .gitignore; never commit secrets). For Claude Code:
 
-```bash
-# Optional local .env in your drama project folder (ignored by .gitignore; never commit secrets)
-OPENDRAMA_API_BASE_URL=https://thexingqiaoai.com/v1
-OPENDRAMA_API_KEY=<your-api-key>
+```json
+{ "agents": { "claude": { "env": {
+  "ANTHROPIC_BASE_URL": "https://api.thexingqiaoai.com",
+  "ANTHROPIC_AUTH_TOKEN": "<your-api-key>",
+  "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5"
+} } } }
 ```
+
+Add `env` to the agent of the same name that is already in your config. `ANTHROPIC_BASE_URL` has no `/v1` at the end, and the pipeline does not read `.env` files.
 
 **v2.1.0: a separate provider for cloud video.** The "Cloud Video Model (Seedance)" block in BYOK settings has three modes: "Follow settings above" (default; existing configs keep working), "Xingqiao AI" (another vendor for text, Xingqiao for video), and "Custom" (your own video base URL and video API key). The video key is stored only in local storage; in "Xingqiao AI" mode the shared key is reused only when the text provider is also Xingqiao, so another vendor's key is never sent to Xingqiao. See the [v2.1.0 release notes](https://github.com/KKKKKENS/OpenDrama/releases/tag/v2.2.0).
 
